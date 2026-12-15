@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RPGistas — Arquivo de aventuras</title>
+  <title>RPGistas</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,12 +12,13 @@
 
   <style>
     :root {
-      --background: #252629;
-      --card: #303136;
-      --accent: #B69A70;
-      --heading: #E8E0D2;
-      --text: #AAA296;
-      --border: #49443D;
+      --background: #E8E6E0;
+      --card: #F3F1EB;
+      --accent: #987546;
+      --heading: #252420;
+      --text: #716D65;
+      --border: #CBC6BB;
+      --hover: #EAE5DA;
     }
 
     * {
@@ -27,16 +28,19 @@
     }
 
     body {
-      min-height: 100vh;
-      background: var(--background);
+      background: #FFFFFF;
       color: var(--heading);
       font-family: 'Inter', sans-serif;
-      padding: 48px 24px;
+      min-height: 100vh;
     }
 
     .container {
-      max-width: 1050px;
-      margin: 0 auto;
+      max-width: 1100px;
+      margin: 38px auto;
+      padding: 48px 55px;
+      background: var(--background);
+      border: 1px solid var(--border);
+      border-radius: 4px;
     }
 
     header {
@@ -45,131 +49,199 @@
       justify-content: space-between;
       padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 58px;
     }
 
-    .brand h1 {
+    .brand {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      line-height: 1;
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: var(--heading);
     }
 
-    .brand p {
+    .brand-subtitle {
+      margin-top: 2px;
       color: var(--text);
-      font-size: 13px;
-      margin-top: 7px;
+      font-size: 12px;
+      font-weight: 500;
       letter-spacing: 1.5px;
+      text-transform: uppercase;
     }
 
-    .brand-icon {
-      color: var(--accent);
-      width: 48px;
-      height: 48px;
+    .d20 {
+      width: 62px;
+      height: 62px;
+      flex-shrink: 0;
     }
 
     .intro {
       text-align: center;
-      margin-bottom: 38px;
+      padding: 54px 0 38px;
     }
 
-    .intro h2 {
+    .intro h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-size: 44px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--heading);
+      margin-bottom: 12px;
     }
 
     .intro p {
       color: var(--text);
-      font-size: 15px;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.6;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 20px;
     }
 
     .categories {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
 
-    .category {
+    .category-card {
       display: flex;
       align-items: center;
-      gap: 18px;
-      min-height: 112px;
-      padding: 22px;
-      border: 1px solid var(--border);
-      border-radius: 9px;
+      gap: 22px;
+      min-height: 150px;
+      padding: 22px 25px;
       background: var(--card);
-      color: inherit;
+      border: 1px solid var(--border);
+      border-radius: 4px;
       text-decoration: none;
-      transition: border-color 0.2s, transform 0.2s, background 0.2s;
+      transition: background 0.2s ease, border-color 0.2s ease,
+                  transform 0.2s ease;
     }
 
-    .category:hover {
+    .category-card:hover {
+      background: var(--hover);
       border-color: var(--accent);
-      background: #383A40;
       transform: translateY(-2px);
     }
 
     .category-icon {
-      flex: 0 0 42px;
-      width: 42px;
-      height: 42px;
-      color: var(--accent);
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      flex-shrink: 0;
     }
 
-    .category h3 {
+    .category-info h3 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 25px;
+      font-size: 28px;
       font-weight: 700;
-      margin-bottom: 4px;
+      line-height: 1.1;
+      color: var(--heading);
+      margin-bottom: 7px;
     }
 
-    .category p {
+    .category-info p {
       color: var(--text);
-      font-size: 13px;
-      line-height: 1.5;
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1.55;
     }
 
-    .category:last-child {
+    .category-card:last-child {
       grid-column: 1 / -1;
+      width: calc(50% - 9px);
       justify-self: center;
-      width: calc((100% - 16px) / 2);
     }
 
     footer {
       text-align: center;
-      margin-top: 52px;
+      padding-top: 38px;
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
       color: var(--text);
       font-size: 12px;
-      opacity: 0.75;
+      font-weight: 500;
     }
 
-    @media (max-width: 650px) {
-      body {
-        padding: 30px 16px;
+    @media (max-width: 700px) {
+      .container {
+        margin: 12px;
+        padding: 28px 18px;
       }
 
       header {
-        margin-bottom: 42px;
+        padding-bottom: 20px;
       }
 
-      .brand h1 {
-        font-size: 40px;
+      .brand {
+        font-size: 30px;
       }
 
-      .intro h2 {
-        font-size: 34px;
+      .d20 {
+        width: 52px;
+        height: 52px;
+      }
+
+      .intro {
+        padding: 40px 0 30px;
+      }
+
+      .intro h1 {
+        font-size: 36px;
+      }
+
+      .intro p {
+        font-size: 14px;
       }
 
       .categories {
         grid-template-columns: 1fr;
+        gap: 13px;
       }
 
-      .category:last-child {
+      .category-card {
+        min-height: 125px;
+        padding: 17px;
+        gap: 17px;
+      }
+
+      .category-icon {
+        width: 76px;
+        height: 76px;
+      }
+
+      .category-info h3 {
+        font-size: 25px;
+      }
+
+      .category-info p {
+        font-size: 13px;
+      }
+
+      .category-card:last-child {
         grid-column: auto;
         width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .category-card {
+        gap: 12px;
+        padding: 14px;
+      }
+
+      .category-icon {
+        width: 66px;
+        height: 66px;
+      }
+
+      .category-info h3 {
+        font-size: 23px;
       }
     }
   </style>
@@ -179,104 +251,90 @@
   <main class="container">
 
     <header>
-      <div class="brand">
-        <h1>RPGistas</h1>
-        <p>Arquivo de aventuras</p>
+      <div>
+        <div class="brand">RPGistas</div>
+        <div class="brand-subtitle">Um espaço para suas criações</div>
       </div>
 
-      <svg class="brand-icon" viewBox="0 0 48 48" fill="none"
-           stroke="currentColor" stroke-width="1.5"
-           stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 12C17 7 10 8 5 11v27c7-3 13-2 19 3"/>
-        <path d="M24 12c7-5 14-4 19-1v27c-7-3-13-2-19 3"/>
-        <path d="M24 12v29"/>
-        <path d="M10 16c4-2 8-1 11 1"/>
-        <path d="M38 16c-4-2-8-1-11 1"/>
+      <!-- D20 hexagonal -->
+      <svg class="d20" viewBox="0 0 100 100"
+           xmlns="http://www.w3.org/2000/svg"
+           aria-label="Dado de vinte lados">
+        <path d="M50 5 L89 27.5 L89 72.5 L50 95 L11 72.5 L11 27.5 Z"
+              fill="none"
+              stroke="#987546"
+              stroke-width="4"
+              stroke-linejoin="round"/>
+        <text x="50" y="59"
+              text-anchor="middle"
+              font-family="Georgia, serif"
+              font-size="37"
+              font-weight="bold"
+              fill="#987546">20</text>
       </svg>
     </header>
 
+    <section class="intro">
+      <h1>O que deseja cadastrar?</h1>
+      <p>Escolha uma categoria e compartilhe suas criações com a comunidade.</p>
+    </section>
+
     <section>
-      <div class="intro">
-        <h2>O que deseja cadastrar?</h2>
-        <p>Escolha uma categoria para começar.</p>
-      </div>
+      <h2 class="section-title">Categorias</h2>
 
       <div class="categories">
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="24" cy="14" r="8"/>
-            <path d="M8 42c0-10 6-16 16-16s16 6 16 16"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="personagens.svg" alt="">
+          <div class="category-info">
             <h3>Personagens</h3>
             <p>Seus personagens principais.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M24 43S8 27 8 17a16 16 0 0 1 32 0c0 10-16 26-16 26Z"/>
-            <circle cx="24" cy="17" r="5"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="locais.svg" alt="">
+          <div class="category-info">
             <h3>Locais</h3>
             <p>Cidades, regiões e lugares que você criou.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="m8 39 4-12L34 5l9 9-22 22-13 3Z"/>
-            <path d="m29 10 9 9M12 27l9 9"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="itens.svg" alt="">
+          <div class="category-info">
             <h3>Itens</h3>
             <p>Armas, equipamentos e objetos especiais.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="24" cy="13" r="7"/>
-            <circle cx="9" cy="18" r="5"/>
-            <circle cx="39" cy="18" r="5"/>
-            <path d="M11 41c0-9 5-14 13-14s13 5 13 14"/>
-            <path d="M1 39c0-7 3-11 9-11m37 11c0-7-3-11-9-11"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="npcs_companheiros.svg" alt="">
+          <div class="category-info">
             <h3>NPCs e companheiros</h3>
             <p>Personagens, aliados, parceiros animais e outras figuras conscientes que fazem parte da sua história.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M24 42s-18-10-18-24c0-7 9-10 13-3l5 7 5-7c4-7 13-4 13 3 0 14-18 24-18 24Z"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="criaturas.svg" alt="">
+          <div class="category-info">
             <h3>Criaturas</h3>
             <p>Monstros, animais e seres fantásticos.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <path d="M24 4 42 11v12c0 11-8 18-18 22C14 41 6 34 6 23V11L24 4Z"/>
-            <path d="m16 24 5 5 11-12"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="organizacoes.svg" alt="">
+          <div class="category-info">
             <h3>Organizações</h3>
             <p>Guildas, famílias, facções e instituições.</p>
           </div>
         </a>
 
-        <a class="category" href="#" onclick="return aviso(event)">
-          <svg class="category-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="24" cy="24" r="19"/>
-            <path d="M24 13v22M13 24h22"/>
-          </svg>
-          <div>
+        <a class="category-card" href="#" onclick="emBreve(event)">
+          <img class="category-icon" src="outros.svg" alt="">
+          <div class="category-info">
             <h3>Outros</h3>
             <p>Outras criações que deseja compartilhar.</p>
           </div>
@@ -286,16 +344,15 @@
     </section>
 
     <footer>
-      RPGistas · Um espaço para compartilhar suas criações.
+      RPGistas · Suas ideias, seus mundos, suas histórias.
     </footer>
 
   </main>
 
   <script>
-    function aviso(event) {
+    function emBreve(event) {
       event.preventDefault();
       alert("Esta categoria estará disponível em breve!");
-      return false;
     }
   </script>
 </body>
