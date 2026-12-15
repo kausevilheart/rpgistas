@@ -35,6 +35,7 @@
     }
 
     .container {
+      width: calc(100% - 40px);
       max-width: 1100px;
       margin: 38px auto;
       padding: 48px 55px;
@@ -43,10 +44,13 @@
       border-radius: 4px;
     }
 
+    /* CABEÇALHO */
+
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
       padding-bottom: 28px;
       border-bottom: 1px solid var(--border);
     }
@@ -68,11 +72,22 @@
       text-transform: uppercase;
     }
 
-    .d20 {
-      width: 62px;
-      height: 62px;
+    .header-symbols {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
       flex-shrink: 0;
     }
+
+    .header-symbol {
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* APRESENTAÇÃO */
 
     .intro {
       text-align: center;
@@ -103,6 +118,8 @@
       margin-bottom: 20px;
     }
 
+    /* CATEGORIAS */
+
     .categories {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -119,7 +136,8 @@
       border: 1px solid var(--border);
       border-radius: 4px;
       text-decoration: none;
-      transition: background 0.2s ease, border-color 0.2s ease,
+      transition: background 0.2s ease,
+                  border-color 0.2s ease,
                   transform 0.2s ease;
     }
 
@@ -158,6 +176,8 @@
       justify-self: center;
     }
 
+    /* RODAPÉ */
+
     footer {
       text-align: center;
       padding-top: 38px;
@@ -168,23 +188,57 @@
       font-weight: 500;
     }
 
-    @media (max-width: 700px) {
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 800px) {
       .container {
-        margin: 12px;
-        padding: 28px 18px;
+        margin: 20px auto;
+        padding: 30px 24px;
+      }
+
+      .category-card {
+        gap: 15px;
+        padding: 18px;
+      }
+
+      .category-icon {
+        width: 76px;
+        height: 76px;
+      }
+
+      .category-info h3 {
+        font-size: 25px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 24px 16px;
       }
 
       header {
         padding-bottom: 20px;
+        gap: 10px;
       }
 
       .brand {
         font-size: 30px;
       }
 
-      .d20 {
-        width: 52px;
-        height: 52px;
+      .brand-subtitle {
+        font-size: 9px;
+        letter-spacing: 1px;
+      }
+
+      .header-symbols {
+        gap: 5px;
+      }
+
+      .header-symbol {
+        width: 45px;
+        height: 45px;
       }
 
       .intro {
@@ -229,7 +283,16 @@
       }
     }
 
-    @media (max-width: 380px) {
+    @media (max-width: 360px) {
+      .header-symbol {
+        width: 39px;
+        height: 39px;
+      }
+
+      .brand {
+        font-size: 27px;
+      }
+
       .category-card {
         gap: 12px;
         padding: 14px;
@@ -256,22 +319,21 @@
         <div class="brand-subtitle">Um espaço para suas criações</div>
       </div>
 
-      <!-- D20 hexagonal -->
-      <svg class="d20" viewBox="0 0 100 100"
-           xmlns="http://www.w3.org/2000/svg"
-           aria-label="Dado de vinte lados">
-        <path d="M50 5 L89 27.5 L89 72.5 L50 95 L11 72.5 L11 27.5 Z"
-              fill="none"
-              stroke="#987546"
-              stroke-width="4"
-              stroke-linejoin="round"/>
-        <text x="50" y="59"
-              text-anchor="middle"
-              font-family="Georgia, serif"
-              font-size="37"
-              font-weight="bold"
-              fill="#987546">20</text>
-      </svg>
+      <div class="header-symbols">
+        <img
+          class="header-symbol"
+          src="guardioes_do_abismo.png"
+          alt="Guardiões do Abismo"
+          title="Guardiões do Abismo"
+        >
+
+        <img
+          class="header-symbol"
+          src="daedalus.png"
+          alt="Daedalus"
+          title="Daedalus"
+        >
+      </div>
     </header>
 
     <section class="intro">
