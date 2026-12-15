@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Organizações</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- estandarte e haste -->
+<path stroke-width="6" d="M143 118v290m226-290v290M130 128h252"/>
+<path stroke-width="4" d="M143 151h226v211l-113 58-113-58Z"/>
+<path stroke-width="3" d="M156 164h200v188l-100 51-100-51Z"/>
+<!-- dragão estilizado -->
+<path stroke-width="5" d="M230 300q-35-22-20-57 8-17 29-18l-10-31 39 15q25-15 48 3l-18 17q23 20 8 43-12 17-39 14l-9 37-20-14Z"/>
+<path stroke-width="3.5" d="M242 226q-8-24 4-40 13 13 9 31m39 4q16-14 30-7-8 16-25 18m-69 32q-25 4-33 25 25 6 43-8"/>
+<path stroke-width="3" d="m258 245 10 8-10 8"/>
+<!-- folhas laterais -->
+<g stroke-width="3">
+<path d="M181 310q-29-12-31-38 27 5 31 38Zm0 22q-28 0-40-23 27-7 40 23Zm150-22q29-12 31-38-27 5-31 38Zm0 22q28 0 40-23-27-7-40 23Z"/>
+</g>
+<!-- topo e franja -->
+<path stroke-width="4" d="m143 128 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17"/>
+<path stroke-width="3" d="m143 362 25 22 22-11 22 23 22-12 22 23 22-23 22 12 22-23 22 11 25-22"/>
+
+</g></svg>

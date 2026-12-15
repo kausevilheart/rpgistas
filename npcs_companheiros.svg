@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">NPCs e companheiros</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- cabeça do lobo em perfil -->
+<path stroke-width="5" d="M151 335q-28-29-25-78l-20-72 66 34q28-28 74-26 48 2 76 31l52-34-13 76q16 43-4 78-27 48-91 51-77 4-115-60Z"/>
+<path stroke-width="4" d="M130 202l39 29m171-30-31 31"/>
+<path stroke-width="4" d="M169 285q20-16 42-4m94 0q21-12 40 5"/>
+<path stroke-width="4" d="M181 289l16 4m91 0 16-4"/>
+<path stroke-width="3.5" d="M218 337q37 22 74 0m-37-39q-10 17-1 27"/>
+<path stroke-width="4" d="M221 365q35 18 70 0"/>
+<!-- pelos e hachuras -->
+<g stroke-width="2.5">
+<path d="m150 309-18 11m28 9-15 15m43 4-12 17m173-56 18 11m-28 9 15 15m-43 4 12 17M179 254l-13-12m166 12 13-12"/>
+<path d="m204 383 12 13m-1-24 12 15m70-4 12 13m-1-24 12 15"/>
+</g>
+<!-- medalhão -->
+<circle cx="256" cy="421" r="15" stroke-width="3"/><path stroke-width="2.5" d="m256 409 4 9 9 3-9 4-4 9-4-9-9-4 9-3Z"/>
+
+</g></svg>

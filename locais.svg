@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Locais</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- cidade costeira e farol -->
+<path stroke-width="4" d="M105 347q70-15 151 0t151 0M100 370q76-14 156 0t156 0"/>
+<path stroke-width="5" d="M117 330V260l30-27 30 27v70M177 330V221l42-35 42 35v109M263 330V252l31-26 31 26v78M324 330V275l35-29 35 29v55"/>
+<path stroke-width="3" d="M133 330v-42h25v42m-25-53h25m31 53v-70h28v70m-28-82h28m46 82v-40h19v40m-19-50h19m41 50v-32h22v32"/>
+<!-- farol -->
+<path stroke-width="5" d="M355 245 365 144h32l10 101M350 144h62l-7-17h-48ZM359 119h44l-6-20h-32Z"/>
+<path stroke-width="3" d="M364 166h34m-37 23h40M374 99V82h14v17"/>
+<path stroke-width="3" d="m350 147-42 20m100-20 42 20"/>
+<!-- barco -->
+<path stroke-width="4" d="M165 391h180l-22 24H190Z M253 291v99m0-94-63 79h63m8-72 53 72h-53"/>
+<path stroke-width="2.5" d="M180 426q30 9 60 0t60 0 60 0"/>
+<!-- ondas e hachuras -->
+<g stroke-width="2"><path d="M110 390h35m-20 13h28m215-15h34m-17 14h25M376 212l12 0m-18 9h24"/></g>
+
+</g></svg>

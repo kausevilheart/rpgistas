@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Outros</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- mapa enrolado -->
+<path stroke-width="5" d="M125 170q30-22 60 0t60 0 60 0 60 0v205q-30-22-60 0t-60 0-60 0-60 0Z"/>
+<path stroke-width="3.5" d="M185 170v205m60-205v205m60-205v205"/>
+<!-- rota e montanhas -->
+<path stroke-width="4" d="m145 320 45-48 34 17 43-72 38 26 41-47"/>
+<path stroke-width="3" d="m178 272 12-18 12 18m64-55 13-22 13 22m47-21 12-19 12 19"/>
+<path stroke-width="3.5" d="M147 345q36-23 62-2t54-5 56 4"/>
+<!-- bússola -->
+<circle cx="350" cy="346" r="43" stroke-width="4"/>
+<circle cx="350" cy="346" r="30" stroke-width="2.5"/>
+<path stroke-width="4" d="m350 307 10 34-10 44-10-44Z M311 346l34-10 44 10-44 10Z"/>
+<path stroke-width="2.5" d="m350 307 0 78m-39-39h78"/>
+<!-- marca de destino -->
+<circle cx="342" cy="198" r="10" stroke-width="3"/>
+<path stroke-width="2.5" d="M342 181v-10m0 54v-10m-17-17h-10m54 0h-10"/>
+<!-- hachuras -->
+<g stroke-width="2"><path d="m126 184 18 12m-18 0 18 12m220-29 18 12m-18 0 18 12"/></g>
+
+</g></svg>

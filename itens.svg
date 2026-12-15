@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Itens</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- espada diagonal -->
+<path stroke-width="7" d="m132 355 210-210 28 28-210 210Z"/>
+<path stroke-width="4" d="m149 355 193-193m-26-17 45 45"/>
+<path stroke-width="7" d="m116 370 35-35 27 27-35 35Z M103 385l28-28m-5 44 28-28"/>
+<!-- guarda e punho -->
+<path stroke-width="7" d="m324 134 52 52m-68-36 52 52"/>
+<path stroke-width="5" d="m356 119 30-30 26 26-30 30"/>
+<!-- poção -->
+<path stroke-width="4" d="M352 285h45v19l12 16v63q0 16-16 16h-38q-16 0-16-16v-63l13-16Z"/>
+<path stroke-width="3" d="M360 285v-20h29v20m-30 77q23 10 45 0"/>
+<path stroke-width="2.5" d="M352 345q22-10 45 0"/>
+<!-- moedas -->
+<ellipse cx="165" cy="420" rx="29" ry="12" stroke-width="4"/><path stroke-width="3" d="M136 420v13q29 18 58 0v-13m-58 13q29 16 58 0"/>
+<ellipse cx="222" cy="430" rx="23" ry="10" stroke-width="3"/><path stroke-width="2.5" d="M199 430v10q23 14 46 0v-10"/>
+<!-- folhas e hachuras -->
+<path stroke-width="3" d="M111 300q-20-30-4-48 25 8 20 35m-17-5 17 18m272 12q20-30 4-48-25 8-20 35m17-5-17 18"/>
+<g stroke-width="2"><path d="m185 370 13 13m-2-29 13 13m128-8 12 12m-1-28 12 12"/></g>
+
+</g></svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Criaturas</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- olho místico central -->
+<path stroke-width="6" d="M120 255q61-83 136-83t136 83q-61 83-136 83t-136-83Z"/>
+<circle cx="256" cy="255" r="47" stroke-width="5"/><circle cx="256" cy="255" r="19" stroke-width="4"/>
+<path stroke-width="4" d="M256 208v-25m0 144v-25m-47-47h-26m146 0h-26m-80-33-18-18m102 102-18-18m0-66 18-18m-102 102 18-18"/>
+<!-- raios sinuosos -->
+<g stroke-width="5">
+<path d="M256 156q-28-33-4-61 20 24 4 61Zm0 198q28 33 4 61-20-24-4-61ZM154 255q-37 12-53-20 30-12 53 20Zm204 0q37-12 53 20-30 12-53-20Z"/>
+<path d="M184 184q-38-20-25-51 32 16 25 51Zm144 0q38-20 25-51-32 16-25 51ZM184 326q-38 20-25 51 32-16 25-51Zm144 0q38 20 25 51-32-16-25-51Z"/>
+</g>
+<!-- pequenos riscos -->
+<g stroke-width="2.5"><path d="m130 205-17-12m267 12 17-12m-267 124-17 12m267-12 17 12M256 95v-20m-84 38-10-18m178 18 10-18"/></g>
+
+</g></svg>

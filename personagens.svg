@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+<title id="title">Personagens</title>
+<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+<!-- Moldura hexagonal comum -->
+<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
+<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
+<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
+<!-- ornamentos nos vértices -->
+<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+
+<!-- raios gravados -->
+<g stroke-width="2.5">
+<path d="M155 150 137 125M185 130l-8-29M218 119l-2-30M294 119l2-30M327 130l8-29M357 150l18-25"/>
+</g>
+<!-- retrato central -->
+<path stroke-width="5" d="M195 286c-4-28 4-58 22-77 12-14 28-22 47-22 25 0 44 13 54 34 9 18 11 42 5 65"/>
+<path stroke-width="4" d="M218 211c-3-27 11-50 35-58 22-8 49 2 60 24M225 226c9-12 19-17 31-17m31 0c10 3 17 9 22 18"/>
+<path stroke-width="4" d="M238 250q9 8 18 0m23 0q9 8 18 0M254 273q17 12 34-1"/>
+<path stroke-width="5" d="M193 290q-38 12-51 51l-8 49h244l-8-49q-13-39-51-51"/>
+<path stroke-width="3" d="M211 305q44 31 89 0M232 327l-17 63m65-63 17 63"/>
+<!-- retratos laterais -->
+<path stroke-width="4" d="M139 254q-8-43 19-61 23-15 46 2M143 257q-15 17-9 43l11 21 22-8M373 254q8-43-19-61-23-15-46 2M369 257q15 17 9 43l-11 21-22-8"/>
+<path stroke-width="3" d="M151 244q12-12 26-5m-16 20q8 5 16 0m177-15q-12-12-26-5m16 20q-8 5-16 0"/>
+<!-- broche -->
+<circle cx="256" cy="355" r="22" stroke-width="4"/><path stroke-width="3" d="m256 337 5 13 13 6-13 5-5 13-5-13-13-5 13-6Z"/>
+<!-- hachuras -->
+<g stroke-width="2"><path d="m158 365 15 16m-3-29 17 18m153-18-17 18m30-5-15 16M215 165l8-12m20 5 4-15m55 27 9-12"/></g>
+
+</g></svg>
