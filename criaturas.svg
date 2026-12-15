@@ -1,24 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Criaturas</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Criaturas — olho tentacular</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
-
-<!-- olho místico central -->
-<path stroke-width="6" d="M120 255q61-83 136-83t136 83q-61 83-136 83t-136-83Z"/>
-<circle cx="256" cy="255" r="47" stroke-width="5"/><circle cx="256" cy="255" r="19" stroke-width="4"/>
-<path stroke-width="4" d="M256 208v-25m0 144v-25m-47-47h-26m146 0h-26m-80-33-18-18m102 102-18-18m0-66 18-18m-102 102 18-18"/>
-<!-- raios sinuosos -->
-<g stroke-width="5">
-<path d="M256 156q-28-33-4-61 20 24 4 61Zm0 198q28 33 4 61-20-24-4-61ZM154 255q-37 12-53-20 30-12 53 20Zm204 0q37-12 53 20-30 12-53-20Z"/>
-<path d="M184 184q-38-20-25-51 32 16 25 51Zm144 0q38-20 25-51-32 16-25 51ZM184 326q-38 20-25 51 32-16 25-51Zm144 0q38 20 25 51-32-16-25-51Z"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
 </g>
-<!-- pequenos riscos -->
-<g stroke-width="2.5"><path d="m130 205-17-12m267 12 17-12m-267 124-17 12m267-12 17 12M256 95v-20m-84 38-10-18m178 18 10-18"/></g>
 
-</g></svg>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+
+<!-- radiating rays -->
+<g stroke-width="2.5">
+ <path d="M256 93v40m-46-30 14 37m-56-13 27 33m-66 4 40 23m-53 31 43 12m-42 47h43m-34 52 40-16m-25 67 34-28m20 76 14-39m46 39-14-39m66 28-34-28m59-39-40-16m74-52h-43m42-47-43 12m22-66-40 23m-11-74-27 33m-20-54-14 37"/>
+</g>
+<!-- eye almond -->
+<path stroke-width="6" d="M111 256q66-91 145-91t145 91q-66 91-145 91t-145-91Z"/>
+<path stroke-width="3" d="M132 256q56-70 124-70t124 70"/>
+<circle cx="256" cy="256" r="53" stroke-width="5"/>
+<ellipse cx="256" cy="256" rx="20" ry="35" stroke-width="4"/>
+<circle cx="256" cy="256" r="7" stroke-width="3"/>
+<!-- curling tentacles -->
+<g stroke-width="5">
+ <path d="M163 195q-48-31-28-70 11-21 34-16-16 20 1 35 17 15 37 4"/>
+ <path d="M349 195q48-31 28-70-11-21-34-16 16 20-1 35-17 15-37 4"/>
+ <path d="M163 317q-48 31-28 70 11 21 34 16-16-20 1-35 17-15 37-4"/>
+ <path d="M349 317q48 31 28 70-11 21-34 16 16-20-1-35-17-15-37-4"/>
+ <path d="M256 165q-31-36-5-65 20-22 38-7-22 11-13 30 7 15 21 18"/>
+ <path d="M256 347q31 36 5 65-20 22-38 7 22-11 13-30-7-15-21-18"/>
+</g>
+<!-- suction cups -->
+<g stroke-width="2.3">
+ <circle cx="145" cy="139" r="5"/><circle cx="160" cy="153" r="4"/>
+ <circle cx="367" cy="139" r="5"/><circle cx="352" cy="153" r="4"/>
+ <circle cx="145" cy="373" r="5"/><circle cx="160" cy="359" r="4"/>
+ <circle cx="367" cy="373" r="5"/><circle cx="352" cy="359" r="4"/>
+</g>
+
+</g>
+</svg>

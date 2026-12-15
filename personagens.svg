@@ -1,30 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Personagens</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Personagens — três heróis</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
-
-<!-- raios gravados -->
-<g stroke-width="2.5">
-<path d="M155 150 137 125M185 130l-8-29M218 119l-2-30M294 119l2-30M327 130l8-29M357 150l18-25"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
 </g>
-<!-- retrato central -->
-<path stroke-width="5" d="M195 286c-4-28 4-58 22-77 12-14 28-22 47-22 25 0 44 13 54 34 9 18 11 42 5 65"/>
-<path stroke-width="4" d="M218 211c-3-27 11-50 35-58 22-8 49 2 60 24M225 226c9-12 19-17 31-17m31 0c10 3 17 9 22 18"/>
-<path stroke-width="4" d="M238 250q9 8 18 0m23 0q9 8 18 0M254 273q17 12 34-1"/>
-<path stroke-width="5" d="M193 290q-38 12-51 51l-8 49h244l-8-49q-13-39-51-51"/>
-<path stroke-width="3" d="M211 305q44 31 89 0M232 327l-17 63m65-63 17 63"/>
-<!-- retratos laterais -->
-<path stroke-width="4" d="M139 254q-8-43 19-61 23-15 46 2M143 257q-15 17-9 43l11 21 22-8M373 254q8-43-19-61-23-15-46 2M369 257q15 17 9 43l-11 21-22-8"/>
-<path stroke-width="3" d="M151 244q12-12 26-5m-16 20q8 5 16 0m177-15q-12-12-26-5m16 20q-8 5-16 0"/>
-<!-- broche -->
-<circle cx="256" cy="355" r="22" stroke-width="4"/><path stroke-width="3" d="m256 337 5 13 13 6-13 5-5 13-5-13-13-5 13-6Z"/>
-<!-- hachuras -->
-<g stroke-width="2"><path d="m158 365 15 16m-3-29 17 18m153-18-17 18m30-5-15 16M215 165l8-12m20 5 4-15m55 27 9-12"/></g>
 
-</g></svg>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+
+<!-- rays and engraved backdrop -->
+<g stroke-width="2.1">
+ <path d="M133 157 119 139m49 8-8-27m48 21 1-28m164 44 14-18m-49 8 8-27m-48 21-1-28"/>
+ <path d="M121 185h270M118 197h276"/>
+</g>
+<!-- left elf: hair, pointed ear, face, cloak -->
+<path stroke-width="4.2" d="M112 255q-2-47 29-70 30-22 59 1 17 14 17 42l-12 54-35 31-43-19-17-39Z"/>
+<path stroke-width="3.5" d="m195 230 40-14-31 34m-77-20q-4-33 19-51 26-21 51-5"/>
+<path stroke-width="3.2" d="M143 243q12-9 24-2m-19 17q8 5 15 0m-5 24q17 8 29-4"/>
+<path stroke-width="3.5" d="M139 303q-28 10-38 49l-5 35h125l-8-38q-12-36-44-46"/>
+<path stroke-width="2.3" d="m114 329 18 19m-10-35 18 17m31-11 14 18"/>
+<!-- central bearded warrior portrait -->
+<path stroke-width="5" d="M188 275q-10-48 8-83 20-38 61-42 45-3 67 33 17 29 5 83l-17 36-31 25-46-2-36-29Z"/>
+<path stroke-width="4" d="M195 210q-5-41 28-58 32-18 64-1 22 12 29 36-24-14-46-12-33 2-50 27-12 17-25 8Z"/>
+<path stroke-width="3.2" d="M212 224q15-13 30-3m28-1q15-10 29 2m-75 19q12 8 23 0m27 0q12 8 23 0"/>
+<path stroke-width="3" d="M251 244q-9 15-2 22l13 2m-24 19q24 17 47-1"/>
+<path stroke-width="4.5" d="M205 271q-1 33 20 51 18 17 42 17 27 0 45-21 14-17 14-45-18 16-37 11-22-5-34-22-20 24-50 9Z"/>
+<path stroke-width="4.5" d="M190 325q-48 9-62 54l-8 39h274l-8-39q-14-45-62-54l-31 22-32 3-33-3Z"/>
+<path stroke-width="3" d="m190 340 34 28 32 7 32-7 34-28m-97 21-10 57m85-57 10 57"/>
+<!-- right armored companion -->
+<path stroke-width="4" d="M324 223q8-36 40-42 31-6 51 20l-4 58-23 30-42-5-24-28Z"/>
+<path stroke-width="3.2" d="M342 224q18-21 42-9m-35 27q10 5 19 0m-2 20q14 7 24-2"/>
+<path stroke-width="3.8" d="M342 294q-22 12-26 42l-3 42h111l-4-42q-4-30-27-42"/>
+<path stroke-width="3" d="m326 314 20 15 25-8 25 8 20-15m-71 26 13 37m26-37-13 37"/>
+<!-- foreground clasp and engraving hatches -->
+<circle cx="256" cy="376" r="20" stroke-width="3.5"/>
+<path stroke-width="2.6" d="m256 360 5 11 11 5-11 5-5 11-5-11-11-5 11-5Z"/>
+<g stroke-width="1.8">
+ <path d="m139 367 12 15m-4-30 13 16m-8-34 13 15m207 18-12 15m4-30-13 16m8-34-13 15M211 176l8-12m18 6 3-14m51 14 8-12"/>
+ <path d="m221 306 8 8m-1-18 8 8m49 2 8-8m-1 18 8-8"/>
+</g>
+
+</g>
+</svg>

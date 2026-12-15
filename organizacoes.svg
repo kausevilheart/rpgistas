@@ -1,28 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Organizações</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Organizações — estandarte do dragão</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
-
-<!-- estandarte e haste -->
-<path stroke-width="6" d="M143 118v290m226-290v290M130 128h252"/>
-<path stroke-width="4" d="M143 151h226v211l-113 58-113-58Z"/>
-<path stroke-width="3" d="M156 164h200v188l-100 51-100-51Z"/>
-<!-- dragão estilizado -->
-<path stroke-width="5" d="M230 300q-35-22-20-57 8-17 29-18l-10-31 39 15q25-15 48 3l-18 17q23 20 8 43-12 17-39 14l-9 37-20-14Z"/>
-<path stroke-width="3.5" d="M242 226q-8-24 4-40 13 13 9 31m39 4q16-14 30-7-8 16-25 18m-69 32q-25 4-33 25 25 6 43-8"/>
-<path stroke-width="3" d="m258 245 10 8-10 8"/>
-<!-- folhas laterais -->
-<g stroke-width="3">
-<path d="M181 310q-29-12-31-38 27 5 31 38Zm0 22q-28 0-40-23 27-7 40 23Zm150-22q29-12 31-38-27 5-31 38Zm0 22q28 0 40-23-27-7-40 23Z"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
 </g>
-<!-- topo e franja -->
-<path stroke-width="4" d="m143 128 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17 18-17 18 17"/>
-<path stroke-width="3" d="m143 362 25 22 22-11 22 23 22-12 22 23 22-23 22 12 22-23 22 11 25-22"/>
 
-</g></svg>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
+
+<!-- banner pole and crossbar -->
+<path stroke-width="5" d="M132 105v312m248-312v312M119 119h274"/>
+<path stroke-width="3" d="M132 119q15-19 31 0t31 0 31 0 31 0 31 0 31 0 31 0 31 0"/>
+<!-- banner silhouette -->
+<path stroke-width="5" d="M150 143h212v216l-35-17-36 32-35-18-35 18-36-32-35 17Z"/>
+<path stroke-width="2.8" d="M163 157h186v187l-28-13-34 27-34-17-34 17-34-27-22 13Z"/>
+<!-- dragon body -->
+<path stroke-width="5" d="M231 294q-30-20-15-50 10-17 31-15l-13-31 39 13q28-14 49 7l-20 18q27 18 14 45-12 22-42 15l-8 39-24-16Z"/>
+<!-- dragon wings -->
+<path stroke-width="4" d="M249 244q-42-43-59-17 7 35 49 43m55-29q37-39 57-14-10 33-46 41"/>
+<path stroke-width="3" d="m208 227 23 31m111-25-27 31m-60 16-24 15m71-18 18 17"/>
+<!-- tail, legs, horns -->
+<path stroke-width="4" d="M239 313q-30 18-41-4-8-16 11-23m65 3 15 28m-45-5-14 24m51-20 14 17"/>
+<path stroke-width="3.5" d="m242 231-12-18m50 1 13-17m-22 49 11 8"/>
+<!-- laurel side ornaments -->
+<g stroke-width="2.8">
+ <path d="M179 315q-24-10-28-33 24 4 28 33Zm0 22q-24-2-34-22 23-7 34 22Zm154-22q24-10 28-33-24 4-28 33Zm0 22q24-2 34-22-23-7-34 22Z"/>
+</g>
+<!-- banner fringe -->
+<path stroke-width="3" d="m150 359 22 22 20-12 22 23 22-13 20 23 22-23 22 13 22-23 20 12 22-22"/>
+<!-- engraved detail -->
+<g stroke-width="1.8"><path d="m169 177 12 9m-12 8 12 9m151-26-12 9m12 8-12 9M178 294l10 8m-10 8 10 8m136-24-10 8m10 8-10 8"/></g>
+
+</g>
+</svg>

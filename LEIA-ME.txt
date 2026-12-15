@@ -1,16 +1,9 @@
-RPGistas — Kit de ícones SVG
-Sete arquivos vetoriais, com fundo transparente.
-Cor atual: #987546 (cobre).
-ViewBox: 512 x 512. Os desenhos podem ser redimensionados sem perda de nitidez.
-
-Arquivos:
-personagens.svg
-locais.svg
-itens.svg
-npcs_companheiros.svg
-criaturas.svg
-organizacoes.svg
-outros.svg
-
-Para alterar a cor, substitua #987546 no SVG pela cor desejada.
-Os SVGs têm apenas traços e preenchimentos vetoriais; não possuem imagem raster incorporada.
+RPGistas — kit final de ícones SVG
+- 7 arquivos SVG vetoriais, com fundo transparente.
+- Cor única: #987546.
+- Moldura hexagonal ornamental comum.
+- Sem gradientes, brilhos, sombras ou imagens raster incorporadas.
+- Os desenhos correspondem às escolhas aprovadas:
+  P1 Personagens; L3 Locais; I1 Itens; N3 NPCs e companheiros;
+  C2 Criaturas; O1 Organizações; X1 Outros.
+Substitua os arquivos antigos no GitHub pelos arquivos deste pacote.

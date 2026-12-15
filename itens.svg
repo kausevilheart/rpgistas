@@ -1,30 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Itens</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Itens — espada, poção e moedas</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
+</g>
 
-<!-- espada diagonal -->
-<path stroke-width="7" d="m132 355 210-210 28 28-210 210Z"/>
-<path stroke-width="4" d="m149 355 193-193m-26-17 45 45"/>
-<path stroke-width="7" d="m116 370 35-35 27 27-35 35Z M103 385l28-28m-5 44 28-28"/>
-<!-- guarda e punho -->
-<path stroke-width="7" d="m324 134 52 52m-68-36 52 52"/>
-<path stroke-width="5" d="m356 119 30-30 26 26-30 30"/>
-<!-- poção -->
-<path stroke-width="4" d="M352 285h45v19l12 16v63q0 16-16 16h-38q-16 0-16-16v-63l13-16Z"/>
-<path stroke-width="3" d="M360 285v-20h29v20m-30 77q23 10 45 0"/>
-<path stroke-width="2.5" d="M352 345q22-10 45 0"/>
-<!-- moedas -->
-<ellipse cx="165" cy="420" rx="29" ry="12" stroke-width="4"/><path stroke-width="3" d="M136 420v13q29 18 58 0v-13m-58 13q29 16 58 0"/>
-<ellipse cx="222" cy="430" rx="23" ry="10" stroke-width="3"/><path stroke-width="2.5" d="M199 430v10q23 14 46 0v-10"/>
-<!-- folhas e hachuras -->
-<path stroke-width="3" d="M111 300q-20-30-4-48 25 8 20 35m-17-5 17 18m272 12q20-30 4-48-25 8-20 35m17-5-17 18"/>
-<g stroke-width="2"><path d="m185 370 13 13m-2-29 13 13m128-8 12 12m-1-28 12 12"/></g>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
 
-</g></svg>
+<!-- crossed dagger behind sword -->
+<path stroke-width="4" d="m140 182 92 93-15 15-93-92Z"/>
+<path stroke-width="3" d="m137 183-18-25 25 18m-31-7 24 24m-16-43 34 34"/>
+<!-- main sword -->
+<path stroke-width="6" d="m145 364 205-205 26 26-205 205Z"/>
+<path stroke-width="3" d="m160 365 205-205m-19-25 50 50"/>
+<path stroke-width="5" d="m336 139 38-38 38 38-38 38Z"/>
+<path stroke-width="4" d="m111 379 48-48 27 27-48 48Z"/>
+<path stroke-width="4" d="m105 385 24-24m-8 42 30-30"/>
+<!-- potion bottle -->
+<path stroke-width="4.5" d="M349 282h44v20l15 18v67q0 18-18 18h-39q-18 0-18-18v-67l16-18Z"/>
+<path stroke-width="3" d="M359 282v-22h25v22m-30 0h35m-45 64q29-13 57 0"/>
+<path stroke-width="2" d="M345 353q26-12 52 0m-48 13q23-9 45 0"/>
+<!-- coins -->
+<ellipse cx="179" cy="420" rx="34" ry="13" stroke-width="4"/>
+<path stroke-width="3" d="M145 420v16q34 20 68 0v-16m-68 16q34 19 68 0"/>
+<ellipse cx="246" cy="430" rx="25" ry="10" stroke-width="3.5"/>
+<path stroke-width="2.5" d="M221 430v12q25 15 50 0v-12"/>
+<path stroke-width="2.5" d="m179 412 5 7 8 1-6 6 1 8-8-4-8 4 2-8-6-6 8-1Z"/>
+<!-- laurel sprigs -->
+<path stroke-width="3" d="M108 305q-20-35-2-54 28 10 19 40m-17-13 24 26m-8-54 4 24m279 31q20-35 2-54-28 10-19 40m17-13-24 26m8-54-4 24"/>
+<path stroke-width="2" d="m113 274 13 5m-14-15 14 4m-3 24 15 3m260-21-13 5m14-15-14 4m3 24-15 3"/>
+<!-- engraved hatches -->
+<g stroke-width="1.8"><path d="m196 326 12 12m-2-28 12 12m100-100 12 12m-2-28 12 12m-159 181 9 8m-3-18 10 8"/></g>
+
+</g>
+</svg>

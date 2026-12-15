@@ -1,30 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Outros</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Outros — mapa e bússola</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
+</g>
 
-<!-- mapa enrolado -->
-<path stroke-width="5" d="M125 170q30-22 60 0t60 0 60 0 60 0v205q-30-22-60 0t-60 0-60 0-60 0Z"/>
-<path stroke-width="3.5" d="M185 170v205m60-205v205m60-205v205"/>
-<!-- rota e montanhas -->
-<path stroke-width="4" d="m145 320 45-48 34 17 43-72 38 26 41-47"/>
-<path stroke-width="3" d="m178 272 12-18 12 18m64-55 13-22 13 22m47-21 12-19 12 19"/>
-<path stroke-width="3.5" d="M147 345q36-23 62-2t54-5 56 4"/>
-<!-- bússola -->
-<circle cx="350" cy="346" r="43" stroke-width="4"/>
-<circle cx="350" cy="346" r="30" stroke-width="2.5"/>
-<path stroke-width="4" d="m350 307 10 34-10 44-10-44Z M311 346l34-10 44 10-44 10Z"/>
-<path stroke-width="2.5" d="m350 307 0 78m-39-39h78"/>
-<!-- marca de destino -->
-<circle cx="342" cy="198" r="10" stroke-width="3"/>
-<path stroke-width="2.5" d="M342 181v-10m0 54v-10m-17-17h-10m54 0h-10"/>
-<!-- hachuras -->
-<g stroke-width="2"><path d="m126 184 18 12m-18 0 18 12m220-29 18 12m-18 0 18 12"/></g>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
 
-</g></svg>
+<!-- rolled map outline -->
+<path stroke-width="5" d="M113 171q32-24 65 0l78 24 78-24q32-24 65 0v202q-32-24-65 0l-78 24-78-24q-33-24-65 0Z"/>
+<path stroke-width="3" d="M178 171v202m78-178v202m78-226v202"/>
+<path stroke-width="4" d="M113 171q-14 10-14 27v169q0 15 14 6m286-202q14 10 14 27v169q0 15-14 6"/>
+<!-- mountain range -->
+<path stroke-width="3.5" d="m129 294 39-52 27 32 30-45 31 50m-118 15 31-37 18 21m42 11 27-37 22 35"/>
+<path stroke-width="2.4" d="m157 260 11-18 10 13m45-11 12-15 12 20"/>
+<!-- dotted trail -->
+<path stroke-width="3.5" stroke-dasharray="5 10" d="M143 337q33-41 62-17t48-16 43 8 60-52"/>
+<circle cx="143" cy="337" r="9" stroke-width="3"/>
+<path stroke-width="3" d="M348 246l16 14-16 14-16-14Z"/>
+<!-- compass rose -->
+<circle cx="350" cy="350" r="47" stroke-width="4"/>
+<circle cx="350" cy="350" r="34" stroke-width="2.5"/>
+<path stroke-width="4" d="m350 306 12 34-12 54-12-54Z m-44 44 34-12 54 12-54 12Z"/>
+<path stroke-width="2.5" d="m350 306 0 88m-44-44h88"/>
+<path stroke-width="3" d="M350 291v-13m0 144v-13m-59-59h-13m144 0h-13"/>
+<!-- decorative cartographic marks -->
+<g stroke-width="2.2">
+ <path d="M129 194q12-12 24 0m-24 12q12-12 24 0m130-14 15 0m-15 10 15 0m-15 10 15 0"/>
+ <path d="M184 389l10 8m-1-17 10 8m47 9 10 8m-1-17 10 8"/>
+</g>
+
+</g>
+</svg>

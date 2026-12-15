@@ -1,26 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-<title id="title">Locais</title>
-<desc id="desc">Emblema vetorial em gravura monocromática cobre, sem fundo.</desc>
+<title id="title">Locais — cidade costeira</title>
+<desc id="desc">Emblema hexagonal em gravura vetorial monocromática cobre, com fundo transparente.</desc>
+
 <g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
-<!-- Moldura hexagonal comum -->
-<path stroke-width="9" d="M256 25 448 136v240L256 487 64 376V136Z"/>
-<path stroke-width="3.5" d="M256 43 432 145v222L256 469 80 367V145Z"/>
-<path stroke-width="3" d="m256 25 0 18M448 136l-16 9M448 376l-16-9M256 487v-18M64 376l16-9M64 136l16 9"/>
-<!-- ornamentos nos vértices -->
-<path stroke-width="4" d="m256 37 13 18-13 18-13-18ZM435 135l-4 22-22-4 4-22ZM435 377l-22 4-4-22 22-4ZM256 475l-13-18 13-18 13 18ZM77 377l4-22 22 4-4 22ZM77 135l22-4 4 22-22 4Z"/>
+  <!-- Hexagonal frame, twin rule and corner diamonds -->
+  <path stroke-width="7" d="M256 22 452 135v242L256 490 60 377V135Z"/>
+  <path stroke-width="2.8" d="M256 39 437 143v226L256 473 75 369V143Z"/>
+  <path stroke-width="3.2" d="M256 22v17M452 135l-15 8M452 377l-15-8M256 490v-17M60 377l15-8M60 135l15 8"/>
+  <path stroke-width="3.4" d="m256 31 10 17-10 17-10-17Zm187 105-4 19-19-4 4-19Zm0 240-19 4-4-19 19-4Zm-187 105-10-17 10-17 10 17ZM69 376l4-19 19 4-4 19Zm0-240 19-4 4 19-19 4Z"/>
+  <!-- Inner corner flourishes -->
+  <path stroke-width="2.4" d="M92 155q14-16 28 0m300 0q-14-16-28 0M92 357q14 16 28 0m300 0q-14 16-28 0"/>
+</g>
 
-<!-- cidade costeira e farol -->
-<path stroke-width="4" d="M105 347q70-15 151 0t151 0M100 370q76-14 156 0t156 0"/>
-<path stroke-width="5" d="M117 330V260l30-27 30 27v70M177 330V221l42-35 42 35v109M263 330V252l31-26 31 26v78M324 330V275l35-29 35 29v55"/>
-<path stroke-width="3" d="M133 330v-42h25v42m-25-53h25m31 53v-70h28v70m-28-82h28m46 82v-40h19v40m-19-50h19m41 50v-32h22v32"/>
-<!-- farol -->
-<path stroke-width="5" d="M355 245 365 144h32l10 101M350 144h62l-7-17h-48ZM359 119h44l-6-20h-32Z"/>
-<path stroke-width="3" d="M364 166h34m-37 23h40M374 99V82h14v17"/>
-<path stroke-width="3" d="m350 147-42 20m100-20 42 20"/>
-<!-- barco -->
-<path stroke-width="4" d="M165 391h180l-22 24H190Z M253 291v99m0-94-63 79h63m8-72 53 72h-53"/>
-<path stroke-width="2.5" d="M180 426q30 9 60 0t60 0 60 0"/>
-<!-- ondas e hachuras -->
-<g stroke-width="2"><path d="M110 390h35m-20 13h28m215-15h34m-17 14h25M376 212l12 0m-18 9h24"/></g>
+<g fill="none" stroke="#987546" stroke-linecap="round" stroke-linejoin="round">
 
-</g></svg>
+<!-- distant cliffs and clouds -->
+<g stroke-width="2.5">
+ <path d="M106 223q22-20 44 0 17-19 34 0m153-15q20-18 40 0 18-15 34 0"/>
+ <path d="M106 350q45-16 91-2 52 16 101-1 47-16 108 2"/>
+</g>
+<!-- fortified town -->
+<path stroke-width="4.5" d="M106 329V258l25-21 25 21v71m-43-72v-29h36v29M157 329V222l37-30 37 30v107m-63-105v-35h52v35M231 329V257l30-25 30 25v72m-53-73v-24h46v24M291 329V274l29-22 29 22v55"/>
+<path stroke-width="3" d="M117 329v-42h25v42m-17-59v-18h10v18m44 99v-62h30v62m-22-79v-22h13v22m44 101v-43h20v43m-12-62v-17h10v17m47 62v-37h19v37"/>
+<!-- lighthouse -->
+<path stroke-width="5" d="M357 255 368 131h39l12 124m-72-124h65l-8-18h-49Zm15-18h34m-34 37h34m-36 39h38"/>
+<path stroke-width="4" d="M376 113V88h22v25m-30 0h38"/>
+<path stroke-width="2.7" d="m367 131-42-20m86 20 42-20m-85-1-30-33m78 33 30-33"/>
+<!-- sailboat in foreground -->
+<path stroke-width="5" d="M145 367h225l-26 31H177Z"/>
+<path stroke-width="4" d="M256 267v99m-4-90-70 80h70m8-72 65 72h-65"/>
+<path stroke-width="2.5" d="M264 285v65m-72 3 52-61m54 61-42-49"/>
+<!-- sea and water lines -->
+<g stroke-width="2.5">
+ <path d="M105 410q22-10 44 0t44 0 44 0 44 0 44 0 44 0 44 0"/>
+ <path d="M125 425h36m25 0h28m28 0h36m22 0h35m-241-30h25m250 0h30"/>
+</g>
+
+</g>
+</svg>
