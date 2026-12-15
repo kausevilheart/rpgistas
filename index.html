@@ -12,12 +12,12 @@
 
   <style>
     :root {
-      --background: #383735;
-      --card: #45433F;
-      --accent: #C2A477;
-      --heading: #F0E9DD;
-      --text: #C1B7A7;
-      --border: #71685B;
+      --background: #252629;
+      --card: #303136;
+      --accent: #B69A70;
+      --heading: #E8E0D2;
+      --text: #AAA296;
+      --border: #49443D;
     }
 
     * {
@@ -108,7 +108,7 @@
 
     .category:hover {
       border-color: var(--accent);
-      background: #4D4942;
+      background: #383A40;
       transform: translateY(-2px);
     }
 
@@ -134,6 +134,8 @@
 
     .category:last-child {
       grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - 16px) / 2);
     }
 
     footer {
@@ -167,6 +169,7 @@
 
       .category:last-child {
         grid-column: auto;
+        width: 100%;
       }
     }
   </style>
