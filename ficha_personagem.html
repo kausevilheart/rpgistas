@@ -20,6 +20,7 @@ h1{font-size:34px;margin:0 0 5px}h2{font-size:20px;margin:0 0 17px;padding-botto
 .tags{display:flex;flex-wrap:wrap;gap:7px}.tag{background:#f0f0ee;border-radius:20px;padding:5px 10px;font-size:13px}
 img.character-image{max-width:100%;max-height:380px;object-fit:contain;border-radius:7px}
 .notice{padding:14px;border-radius:7px;background:#f0f0ee;color:#555}.error{background:#fff0f0;color:#9b2424}
+.prompt-copy{display:flex;align-items:center;gap:12px;margin-top:18px}.prompt-copy button{font-size:13px;padding:8px 12px}.copy-feedback{font-size:13px;color:#55734f}
 .hidden{display:none!important}.login{max-width:420px;margin:55px auto}.field{margin:14px 0}label{display:block;font-weight:600;margin-bottom:6px}input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font:inherit}
 @media(max-width:650px){main{padding:0 14px;margin-top:22px}.header{padding:15px}.panel{padding:17px}.section-grid{grid-template-columns:1fr}.data.full{grid-column:auto}h1{font-size:29px}}
 </style>
@@ -38,6 +39,146 @@ img.character-image{max-width:100%;max-height:380px;object-fit:contain;border-ra
 </div>
 </main>
 <script>
+const PROMPT_MATRIZ = String.raw`# "Prompt-matriz — ficha de personagem
+
+Crie uma página ilustrada de um antigo caderno de registros de aventuras, pertencente a um universo de fantasia medieval. A página deve ter aparência de um diário de viajante, grimório ou caderno de explorador, com identidade visual consistente e acabamento artesanal.
+
+## 1. Direção artística
+
+Utilize o estilo de ilustração clássica de RPG, inspirado nos livros e manuais de RPG das décadas de 1980 e 1990.
+
+Características visuais:
+
+- Ilustração tradicional, com contornos bem definidos.
+- Cores ricas, naturais e equilibradas.
+- Texturas artesanais e aparência de arte impressa.
+- Sombreamento e pintura com aspecto tradicional.
+- Estética de fantasia medieval clássica.
+- Aparência de desenho feito por um ilustrador experiente.
+
+Evite estética 3D, fotorrealismo, aparência de renderização digital ou acabamento excessivamente polido.
+
+## 2. Suporte e apresentação
+
+A ficha deve parecer uma página vertical retirada de um antigo caderno de aventuras.
+
+O papel deve apresentar:
+
+- Textura de pergaminho ou papel envelhecido.
+- Tons naturais de bege, creme e marrom.
+- Pequenas manchas e marcas de uso.
+- Bordas discretamente desgastadas.
+- Elementos decorativos desenhados à tinta.
+- Ornamentos e detalhes de manuscrito medieval.
+
+A composição deve parecer artesanal e orgânica, como uma página construída manualmente ao longo de uma jornada.
+
+Não utilizar aparência de formulário moderno ou interface de jogo digital.
+
+## 3. Duas ilustrações independentes do personagem
+
+A página deve apresentar obrigatoriamente duas ilustrações distintas do mesmo personagem.
+
+### Ilustração 1 — Retrato facial
+
+Um retrato aproximado, mostrando principalmente cabeça, rosto e ombros.
+
+O personagem deve assumir uma pose semelhante à de uma fotografia de perfil, com apresentação clara de sua identidade visual.
+
+Características:
+
+- Rosto em destaque.
+- Expressão facial bem definida.
+- Olhar preferencialmente direcionado ao observador.
+- Boa visualização dos olhos, nariz, boca, cabelo, barba e demais características faciais.
+- Enquadramento de retrato, sem necessidade de mostrar o corpo inteiro.
+
+### Ilustração 2 — Corpo inteiro
+
+Uma segunda ilustração independente, apresentando o personagem de corpo inteiro.
+
+O personagem deve estar em uma pose demonstrativa, expressiva e natural, como uma ilustração de apresentação de personagem em um livro de RPG.
+
+Características:
+
+- Corpo inteiro visível, incluindo pés e cabeça.
+- Postura que represente sua personalidade ou presença.
+- Vestimentas e equipamentos claramente identificáveis.
+- Boa visualização de sua constituição física e proporções corporais.
+- Pose diferente daquela utilizada no retrato facial.
+
+### Regra de independência das ilustrações
+
+As duas imagens devem ser produzidas como ilustrações independentes, e não como recortes ou ampliações de uma mesma imagem.
+
+É fundamental que:
+
+- Não sejam utilizadas a mesma pose ou composição.
+- O retrato facial tenha enquadramento próprio.
+- A ilustração corporal apresente uma pose completamente diferente.
+- As duas representações preservem rigorosamente a identidade física do personagem.
+
+Apesar de independentes, ambas devem representar inequivocamente a mesma pessoa, mantendo consistência nas características físicas, vestimentas, acessórios e demais particularidades.
+
+## 4. Identificação do personagem
+
+A página deve conter uma área de identificação integrada organicamente ao desenho, utilizando tipografia e elementos visuais compatíveis com um antigo diário de aventuras.
+
+Campos obrigatórios:
+
+- Nome.
+- Criador/jogador.
+- Raça ou espécie.
+
+Campos opcionais:
+
+- Apelido ou título.
+- Sistema de RPG.
+- Universo ou cenário.
+- Mestre da campanha.
+
+Os campos opcionais devem aparecer exclusivamente quando suas respectivas informações forem fornecidas.
+
+Nunca apresentar campos vazios, espaços reservados, traços ou indicações de informações ausentes.
+
+O nome do personagem deve receber maior destaque visual.
+
+## 5. Composição e organização
+
+As duas ilustrações e as informações devem compartilhar a mesma página, com distribuição equilibrada e boa legibilidade.
+
+A composição deve:
+
+- Valorizar visualmente as duas ilustrações.
+- Evitar sobreposição de informações importantes.
+- Integrar os textos à estética do caderno.
+- Utilizar anotações manuscritas e ornamentos discretos quando apropriado.
+- Preservar espaços suficientes para que cada elemento tenha destaque.
+
+A página deve parecer uma peça única de um antigo livro de registros, e não uma colagem de imagens.
+
+## 6. Fidelidade às características fornecidas
+
+Todas as características descritas no prompt individual do personagem devem ser respeitadas.
+
+Não modificar, omitir ou inventar características físicas importantes.
+
+Não substituir características específicas por interpretações genéricas ou estereotipadas de raça, espécie ou classe de RPG.
+
+Quando uma informação não for fornecida, não inventá-la.
+
+## 7. Resultado final
+
+Produzir uma página vertical de caderno ou grimório medieval, com duas ilustrações independentes do personagem — um retrato facial e uma representação de corpo inteiro — acompanhadas de suas informações de identificação.
+
+Todas as fichas produzidas a partir deste modelo devem manter a mesma identidade visual, linguagem artística, estética de papel, organização e padrão de apresentação.
+
+O resultado deve transmitir a sensação de uma coleção de personagens registrados no mesmo antigo caderno de aventuras.
+
+---
+
+Abaixo são as características do personagem. Se faltar informações, complete com o que for mais lógico determinando caso a caso:`;
+
 const SUPABASE_URL = "https://jpcpfwbczdhwehyantuw.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uJo1Lj5tZEgMTnMNU_cDPw_zF7e3fuz";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
@@ -78,7 +219,35 @@ function addVisual(record){
  const grid=document.createElement('div');grid.className='section-grid';
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='data';const l=document.createElement('div');l.className='label';l.textContent=label;const v=document.createElement('div');v.className='value';v.textContent=value;item.append(l,v);grid.append(item);});
  if(entries.length)section.append(grid);
- if(record.visual_prompt){const p=document.createElement('div');p.style.marginTop='20px';const l=document.createElement('div');l.className='label';l.textContent='Prompt visual completo';const v=document.createElement('div');v.className='value';v.textContent=record.visual_prompt;p.append(l,v);section.append(p);}
+ if(record.visual_prompt){
+  const promptBox=document.createElement('div');
+  promptBox.className='prompt-copy';
+  const copyButton=document.createElement('button');
+  copyButton.type='button';
+  copyButton.textContent='Copiar prompt visual';
+  const feedback=document.createElement('span');
+  feedback.className='copy-feedback';
+  copyButton.addEventListener('click',async()=>{
+   try{
+    const promptCompleto = PROMPT_MATRIZ + '\n\n' + record.visual_prompt;
+    await navigator.clipboard.writeText(promptCompleto);
+    feedback.textContent='Prompt copiado!';
+   }catch(err){
+    const temp=document.createElement('textarea');
+    temp.value=promptCompleto;
+    temp.setAttribute('readonly','');
+    temp.style.position='fixed';
+    temp.style.opacity='0';
+    document.body.append(temp);
+    temp.select();
+    const copied=document.execCommand('copy');
+    temp.remove();
+    feedback.textContent=copied?'Prompt copiado!':'Não foi possível copiar automaticamente.';
+   }
+  });
+  promptBox.append(copyButton,feedback);
+  section.append(promptBox);
+ }
  $('sections').append(section);
 }
 function addImage(record,url){
