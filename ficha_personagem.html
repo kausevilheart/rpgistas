@@ -14,6 +14,7 @@ main{max-width:1000px;margin:34px auto 70px;padding:0 24px}
 button{border:0;border-radius:6px;padding:10px 15px;background:#333;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:23px;margin:18px 0}
 h1{font-size:34px;margin:0 0 5px}h2{font-size:20px;margin:0 0 17px;padding-bottom:10px;border-bottom:1px solid #e4e4e4}
+.character-top{display:flex;justify-content:space-between;align-items:center;gap:18px}.prompt-action{display:flex;align-items:center;gap:10px;flex-shrink:0}.prompt-action button{white-space:nowrap}.copy-feedback{font-size:13px;color:#55734f}
 .subtitle{color:#666;margin:0}.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
 .data{min-width:0}.data.full{grid-column:1/-1}.label{font-size:12px;color:#777;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
 .value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.empty{color:#888}
@@ -22,7 +23,7 @@ img.character-image{max-width:100%;max-height:380px;object-fit:contain;border-ra
 .notice{padding:14px;border-radius:7px;background:#f0f0ee;color:#555}.error{background:#fff0f0;color:#9b2424}
 .prompt-copy{display:flex;align-items:center;gap:12px;margin-top:18px}.prompt-copy button{font-size:13px;padding:8px 12px}.copy-feedback{font-size:13px;color:#55734f}
 .hidden{display:none!important}.login{max-width:420px;margin:55px auto}.field{margin:14px 0}label{display:block;font-weight:600;margin-bottom:6px}input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font:inherit}
-@media(max-width:650px){main{padding:0 14px;margin-top:22px}.header{padding:15px}.panel{padding:17px}.section-grid{grid-template-columns:1fr}.data.full{grid-column:auto}h1{font-size:29px}}
+@media(max-width:650px){main{padding:0 14px;margin-top:22px}.header{padding:15px}.panel{padding:17px}.section-grid{grid-template-columns:1fr}.data.full{grid-column:auto}h1{font-size:29px}.character-top{align-items:flex-start;flex-direction:column}.prompt-action{width:100%;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -34,7 +35,7 @@ img.character-image{max-width:100%;max-height:380px;object-fit:contain;border-ra
 <button type="submit" id="loginButton">Entrar</button></form><p id="loginMessage" class="notice hidden"></p></section>
 <div id="loading" class="notice">Carregando cadastro...</div>
 <div id="content" class="hidden">
-<section class="panel"><h1 id="characterName"></h1><p id="characterMeta" class="subtitle"></p></section>
+<section class="panel"><div class="character-top"><div><h1 id="characterName"></h1><p id="characterMeta" class="subtitle"></p></div><div id="promptAction" class="prompt-action hidden"><button type="button" id="copyPromptButton">Copiar prompt visual</button><span id="promptCopyFeedback" class="copy-feedback"></span></div></div></section>
 <div id="sections"></div>
 </div>
 </main>
@@ -219,17 +220,26 @@ function addVisual(record){
  const grid=document.createElement('div');grid.className='section-grid';
  entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='data';const l=document.createElement('div');l.className='label';l.textContent=label;const v=document.createElement('div');v.className='value';v.textContent=value;item.append(l,v);grid.append(item);});
  if(entries.length)section.append(grid);
- if(record.visual_prompt){
-  const promptBox=document.createElement('div');
-  promptBox.className='prompt-copy';
-  const copyButton=document.createElement('button');
-  copyButton.type='button';
-  copyButton.textContent='Copiar prompt visual';
-  const feedback=document.createElement('span');
-  feedback.className='copy-feedback';
-  copyButton.addEventListener('click',async()=>{
+
+ $('sections').append(section);
+}
+function addImage(record,url){
+ if(!url)return;const section=document.createElement('section');section.className='panel';const h=document.createElement('h2');h.textContent='Imagem enviada';const img=document.createElement('img');img.className='character-image';img.alt='Imagem de '+(record.name||'personagem');img.src=url;section.append(h,img);$('sections').append(section);
+}
+async function loadCharacter(){
+ if(!id){$('loading').textContent='Não foi informado qual personagem abrir.';return;}
+ const {data,error}=await db.from('characters').select('*').eq('id',id).single();
+ if(error){$('loading').textContent='Não foi possível carregar este cadastro: '+error.message;$('loading').classList.add('error');return;}
+ $('loading').classList.add('hidden');$('content').classList.remove('hidden');
+ $('characterName').textContent=data.name||'Personagem sem nome';
+ $('characterMeta').textContent=[data.species,data.creator_name,data.created_at?new Date(data.created_at).toLocaleString('pt-BR'):null].filter(Boolean).join(' · ');
+ const promptAction=$('promptAction');
+ if(data.visual_prompt){
+  promptAction.classList.remove('hidden');
+  $('copyPromptButton').onclick=async()=>{
+   const promptCompleto=PROMPT_MATRIZ+'\n\n'+data.visual_prompt;
+   const feedback=$('promptCopyFeedback');
    try{
-    const promptCompleto = PROMPT_MATRIZ + '\n\n' + record.visual_prompt;
     await navigator.clipboard.writeText(promptCompleto);
     feedback.textContent='Prompt copiado!';
    }catch(err){
@@ -244,22 +254,9 @@ function addVisual(record){
     temp.remove();
     feedback.textContent=copied?'Prompt copiado!':'Não foi possível copiar automaticamente.';
    }
-  });
-  promptBox.append(copyButton,feedback);
-  section.append(promptBox);
+  };
  }
- $('sections').append(section);
-}
-function addImage(record,url){
- if(!url)return;const section=document.createElement('section');section.className='panel';const h=document.createElement('h2');h.textContent='Imagem enviada';const img=document.createElement('img');img.className='character-image';img.alt='Imagem de '+(record.name||'personagem');img.src=url;section.append(h,img);$('sections').append(section);
-}
-async function loadCharacter(){
- if(!id){$('loading').textContent='Não foi informado qual personagem abrir.';return;}
- const {data,error}=await db.from('characters').select('*').eq('id',id).single();
- if(error){$('loading').textContent='Não foi possível carregar este cadastro: '+error.message;$('loading').classList.add('error');return;}
- $('loading').classList.add('hidden');$('content').classList.remove('hidden');
- $('characterName').textContent=data.name||'Personagem sem nome';
- $('characterMeta').textContent=[data.species,data.creator_name,data.created_at?new Date(data.created_at).toLocaleString('pt-BR'):null].filter(Boolean).join(' · ');
+
  groups.forEach(([title,fields])=>addSection(title,fields,data));
  addVisual(data);
  let imageUrl=data.image_url||null;
