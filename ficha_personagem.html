@@ -213,6 +213,56 @@ const visualLabels={
  skinTone:'Tonalidade da pele',skinToneExtra:'Detalhe da tonalidade',skinTexture:'Textura da pele',skinTextureExtra:'Detalhe da textura',skinDetails:'Detalhes da pele',
  visualClothing:'Roupas e vestimentas',visualArmor:'Armaduras e proteções',visualEquipment:'Armas e objetos em destaque',visualMarks:'Marcas e particularidades',visualExtra:'Detalhes únicos',visualPose:'Pose',visualExpression:'Expressão facial',visualEnvironment:'Cenário e ambiente',visualLighting:'Iluminação e atmosfera',visualComposition:'Enquadramento'
 };
+function buildPromptFromRecord(record){
+ const details=record.visual_details||{};
+ const parts=[];
+ if(record.name)parts.push('Personagem: '+record.name+'.');
+ if(record.species)parts.push('Raça ou espécie: '+record.species+'.');
+ const style=details.visualStyle;
+ if(style)parts.push('Estilo artístico: '+style+'.');
+ const paired=[
+  ['Constituição física','bodyBuild','bodyBuildExtra'],
+  ['Altura','bodyHeight','bodyHeightExtra'],
+  ['Faixa etária aparente','bodyAge','bodyAgeExtra'],
+  ['Postura corporal','bodyPosture','bodyPostureExtra'],
+  ['Formato do rosto','faceShape','faceShapeExtra'],
+  ['Formato dos olhos','eyeShape','eyeShapeExtra'],
+  ['Cor dos olhos','eyeColor','eyeColorExtra'],
+  ['Nariz','noseShape','noseShapeExtra'],
+  ['Boca e lábios','mouthShape','mouthShapeExtra'],
+  ['Orelhas','ears','earsExtra'],
+  ['Comprimento do cabelo','hairLength','hairLengthExtra'],
+  ['Textura do cabelo','hairTexture','hairTextureExtra'],
+  ['Cor do cabelo','hairColor','hairColorExtra'],
+  ['Estilo do cabelo','hairStyle','hairStyleExtra'],
+  ['Barba e bigode','facialHair','facialHairExtra'],
+  ['Tonalidade da pele','skinTone','skinToneExtra'],
+  ['Textura da pele','skinTexture','skinTextureExtra']
+ ];
+ paired.forEach(([label,a,b])=>{
+  const value=[details[a],details[b]].filter(v=>v&&String(v).trim()).join('; ');
+  if(value)parts.push(label+': '+value+'.');
+ });
+ const textFields=[
+  ['Detalhes da pele','skinDetails'],
+  ['Roupas e vestimentas','visualClothing'],
+  ['Armaduras e proteções','visualArmor'],
+  ['Armas e objetos em destaque','visualEquipment'],
+  ['Marcas e particularidades','visualMarks'],
+  ['Detalhes únicos','visualExtra'],
+  ['Pose','visualPose'],
+  ['Expressão facial','visualExpression'],
+  ['Cenário','visualEnvironment'],
+  ['Iluminação e atmosfera','visualLighting'],
+  ['Enquadramento','visualComposition']
+ ];
+ textFields.forEach(([label,key])=>{
+  const value=details[key];
+  if(value&&String(value).trim())parts.push(label+': '+value+'.');
+ });
+ return parts.join('\n\n');
+}
+
 function addVisual(record){
  const details=record.visual_details||{};const entries=Object.entries(visualLabels).map(([key,label])=>[label,details[key]]).filter(([,v])=>v&&String(v).trim());
  if(!entries.length&&!record.visual_prompt)return;
@@ -234,10 +284,13 @@ async function loadCharacter(){
  $('characterName').textContent=data.name||'Personagem sem nome';
  $('characterMeta').textContent=[data.species,data.creator_name,data.created_at?new Date(data.created_at).toLocaleString('pt-BR'):null].filter(Boolean).join(' · ');
  const promptAction=$('promptAction');
- if(data.visual_prompt){
+ const promptIndividual=(data.visual_prompt&&String(data.visual_prompt).trim())
+  ? data.visual_prompt
+  : buildPromptFromRecord(data);
+ if(promptIndividual){
   promptAction.classList.remove('hidden');
   $('copyPromptButton').onclick=async()=>{
-   const promptCompleto=PROMPT_MATRIZ+'\n\n'+data.visual_prompt;
+   const promptCompleto=PROMPT_MATRIZ+'\n\n'+promptIndividual;
    const feedback=$('promptCopyFeedback');
    try{
     await navigator.clipboard.writeText(promptCompleto);
