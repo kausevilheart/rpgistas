@@ -1269,8 +1269,9 @@ document.getElementById('characterForm').addEventListener('submit', async event 
 
         if (insertError) throw insertError;
 
-        alert('Personagem cadastrado com sucesso! Seu envio ficará aguardando análise da administração.');
-        form.reset();
+        alert('Obrigado RPGista, envio feito com sucesso!');
+
+window.location.href = 'index.html';
     } catch (error) {
         console.error('Erro ao cadastrar personagem:', error);
         alert(
