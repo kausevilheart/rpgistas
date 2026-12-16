@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personagem | RPGistas</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#252525;background:#f6f6f4;font-size:15px}
+*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #ddd}
+.header{max-width:1000px;margin:auto;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+a{color:#333}.brand{font-size:22px;font-weight:700;text-decoration:none}
+main{max-width:1000px;margin:34px auto 70px;padding:0 24px}
+button{border:0;border-radius:6px;padding:10px 15px;background:#333;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:23px;margin:18px 0}
+h1{font-size:34px;margin:0 0 5px}h2{font-size:20px;margin:0 0 17px;padding-bottom:10px;border-bottom:1px solid #e4e4e4}
+.subtitle{color:#666;margin:0}.section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.data{min-width:0}.data.full{grid-column:1/-1}.label{font-size:12px;color:#777;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:5px}
+.value{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}.empty{color:#888}
+.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{background:#f0f0ee;border-radius:20px;padding:5px 10px;font-size:13px}
+img.character-image{max-width:100%;max-height:380px;object-fit:contain;border-radius:7px}
+.notice{padding:14px;border-radius:7px;background:#f0f0ee;color:#555}.error{background:#fff0f0;color:#9b2424}
+.hidden{display:none!important}.login{max-width:420px;margin:55px auto}.field{margin:14px 0}label{display:block;font-weight:600;margin-bottom:6px}input{width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font:inherit}
+@media(max-width:650px){main{padding:0 14px;margin-top:22px}.header{padding:15px}.panel{padding:17px}.section-grid{grid-template-columns:1fr}.data.full{grid-column:auto}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header><div class="header"><a class="brand" href="admin.html">← Administração RPGistas</a><button id="logout" class="hidden">Sair</button></div></header>
+<main>
+<section id="loginPanel" class="panel login hidden"><h2>Acesso administrativo</h2><form id="loginForm">
+<div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button type="submit" id="loginButton">Entrar</button></form><p id="loginMessage" class="notice hidden"></p></section>
+<div id="loading" class="notice">Carregando cadastro...</div>
+<div id="content" class="hidden">
+<section class="panel"><h1 id="characterName"></h1><p id="characterMeta" class="subtitle"></p></section>
+<div id="sections"></div>
+</div>
+</main>
+<script>
+const SUPABASE_URL = "https://jpcpfwbczdhwehyantuw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uJo1Lj5tZEgMTnMNU_cDPw_zF7e3fuz";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const id=new URLSearchParams(location.search).get('id');
+function addSection(title,fields,record){
+ const entries=fields.map(([label,key])=>[label,record[key]]).filter(([,v])=>v!==null&&v!==undefined&&String(v).trim()!=='');
+ if(!entries.length)return;
+ const section=document.createElement('section');section.className='panel';
+ const h=document.createElement('h2');h.textContent=title;section.append(h);
+ const grid=document.createElement('div');grid.className='section-grid';
+ entries.forEach(([label,value])=>{
+  const item=document.createElement('div');item.className='data'+(String(value).length>180?' full':'');
+  const l=document.createElement('div');l.className='label';l.textContent=label;
+  const v=document.createElement('div');v.className='value';v.textContent=Array.isArray(value)?value.join(', '):String(value);
+  item.append(l,v);grid.append(item);
+ });
+ section.append(grid);$('sections').append(section);
+}
+const groups=[
+ ['Identificação',[['Nome','name'],['Apelido ou título','nickname'],['Criador/jogador','creator_name'],['Temas','themes'],['Sistema de RPG','rpg_system'],['Universo ou cenário','universe'],['Mestre da campanha','game_master']]],
+ ['Características',[['Raça ou espécie','species'],['Idade aparente','apparent_age'],['Gênero','gender'],['Altura','height'],['Porte físico','physical_build'],['Ocupação ou função','occupation'],['Personalidade','personality'],['Habilidades e competências','skills'],['Poderes e habilidades especiais','special_abilities'],['Marcas e particularidades','marks_and_traits']]],
+ ['História',[['Origem','origin'],['História e trajetória','backstory'],['Motivações','motivations'],['Objetivos','objectives'],['Medos e fraquezas','fears_and_weaknesses'],['Segredos','secrets']]],
+ ['Equipamentos e itens',[['Armas','weapons'],['Armaduras e proteções','armor_and_protection'],['Equipamentos','equipment'],['Itens especiais','special_items'],['Moedas e recursos','currency_and_resources'],['Outros objetos','other_items']]],
+ ['Vínculos e relacionamentos',[['Aliados','allies'],['Inimigos e rivais','enemies_and_rivals'],['Família','family'],['Amizades','friendships'],['Relacionamentos amorosos','romantic_relationships'],['Mentores e aprendizes','mentors_and_apprentices'],['Organizações','organizations'],['Companheiros animais','animal_companions'],['Outros relacionamentos','other_relationships']]]
+];
+const visualLabels={
+ visualStyle:'Estilo artístico',bodyBuild:'Constituição física',bodyBuildExtra:'Detalhe da constituição física',bodyHeight:'Altura',bodyHeightExtra:'Detalhe da altura',bodyAge:'Faixa etária aparente',bodyAgeExtra:'Detalhe da faixa etária',bodyPosture:'Postura corporal',bodyPostureExtra:'Detalhe da postura',
+ faceShape:'Formato do rosto',faceShapeExtra:'Detalhe do rosto',eyeShape:'Formato dos olhos',eyeShapeExtra:'Detalhe dos olhos',eyeColor:'Cor dos olhos',eyeColorExtra:'Detalhe da cor dos olhos',noseShape:'Nariz',noseShapeExtra:'Detalhe do nariz',mouthShape:'Boca e lábios',mouthShapeExtra:'Detalhe da boca',ears:'Orelhas',earsExtra:'Detalhe das orelhas',
+ hairLength:'Comprimento do cabelo',hairLengthExtra:'Detalhe do comprimento',hairTexture:'Textura do cabelo',hairTextureExtra:'Detalhe da textura',hairColor:'Cor do cabelo',hairColorExtra:'Detalhe da cor',hairStyle:'Estilo do cabelo',hairStyleExtra:'Detalhe do penteado',facialHair:'Barba e bigode',facialHairExtra:'Detalhe dos pelos faciais',
+ skinTone:'Tonalidade da pele',skinToneExtra:'Detalhe da tonalidade',skinTexture:'Textura da pele',skinTextureExtra:'Detalhe da textura',skinDetails:'Detalhes da pele',
+ visualClothing:'Roupas e vestimentas',visualArmor:'Armaduras e proteções',visualEquipment:'Armas e objetos em destaque',visualMarks:'Marcas e particularidades',visualExtra:'Detalhes únicos',visualPose:'Pose',visualExpression:'Expressão facial',visualEnvironment:'Cenário e ambiente',visualLighting:'Iluminação e atmosfera',visualComposition:'Enquadramento'
+};
+function addVisual(record){
+ const details=record.visual_details||{};const entries=Object.entries(visualLabels).map(([key,label])=>[label,details[key]]).filter(([,v])=>v&&String(v).trim());
+ if(!entries.length&&!record.visual_prompt)return;
+ const section=document.createElement('section');section.className='panel';const h=document.createElement('h2');h.textContent='Descrição visual';section.append(h);
+ const grid=document.createElement('div');grid.className='section-grid';
+ entries.forEach(([label,value])=>{const item=document.createElement('div');item.className='data';const l=document.createElement('div');l.className='label';l.textContent=label;const v=document.createElement('div');v.className='value';v.textContent=value;item.append(l,v);grid.append(item);});
+ if(entries.length)section.append(grid);
+ if(record.visual_prompt){const p=document.createElement('div');p.style.marginTop='20px';const l=document.createElement('div');l.className='label';l.textContent='Prompt visual completo';const v=document.createElement('div');v.className='value';v.textContent=record.visual_prompt;p.append(l,v);section.append(p);}
+ $('sections').append(section);
+}
+function addImage(record,url){
+ if(!url)return;const section=document.createElement('section');section.className='panel';const h=document.createElement('h2');h.textContent='Imagem enviada';const img=document.createElement('img');img.className='character-image';img.alt='Imagem de '+(record.name||'personagem');img.src=url;section.append(h,img);$('sections').append(section);
+}
+async function loadCharacter(){
+ if(!id){$('loading').textContent='Não foi informado qual personagem abrir.';return;}
+ const {data,error}=await db.from('characters').select('*').eq('id',id).single();
+ if(error){$('loading').textContent='Não foi possível carregar este cadastro: '+error.message;$('loading').classList.add('error');return;}
+ $('loading').classList.add('hidden');$('content').classList.remove('hidden');
+ $('characterName').textContent=data.name||'Personagem sem nome';
+ $('characterMeta').textContent=[data.species,data.creator_name,data.created_at?new Date(data.created_at).toLocaleString('pt-BR'):null].filter(Boolean).join(' · ');
+ groups.forEach(([title,fields])=>addSection(title,fields,data));
+ addVisual(data);
+ let imageUrl=data.image_url||null;
+ if(data.image_path){const {data:imgData,error:imgError}=await db.storage.from('character-images').createSignedUrl(data.image_path,3600);if(!imgError)imageUrl=imgData.signedUrl;}
+ addImage(data,imageUrl);
+}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginButton').disabled=true;const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});$('loginButton').disabled=false;if(error){$('loginMessage').textContent='Não foi possível entrar: '+error.message;$('loginMessage').classList.remove('hidden');return;} $('loginPanel').classList.add('hidden');$('logout').classList.remove('hidden');$('loading').classList.remove('hidden');loadCharacter();});
+$('logout').addEventListener('click',async()=>{await db.auth.signOut();location.href='admin.html';});
+(async()=>{const {data}=await db.auth.getSession();if(data.session){$('logout').classList.remove('hidden');loadCharacter();}else{$('loading').classList.add('hidden');$('loginPanel').classList.remove('hidden');}})();
+</script>
+</body>
+</html>
