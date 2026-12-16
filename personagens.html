@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -22,9 +21,7 @@
     --white: #FFFFFF;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -81,9 +78,7 @@ main {
     padding: 0 24px;
 }
 
-.intro {
-    margin-bottom: 34px;
-}
+.intro { margin-bottom: 34px; }
 
 .eyebrow {
     color: var(--accent);
@@ -141,9 +136,7 @@ h1 {
     margin: 24px 0 15px;
 }
 
-.subheading:first-child {
-    margin-top: 0;
-}
+.subheading:first-child { margin-top: 0; }
 
 .fields {
     display: grid;
@@ -151,13 +144,8 @@ h1 {
     gap: 18px;
 }
 
-.field {
-    min-width: 0;
-}
-
-.field.full {
-    grid-column: 1 / -1;
-}
+.field { min-width: 0; }
+.field.full { grid-column: 1 / -1; }
 
 label {
     display: block;
@@ -295,18 +283,14 @@ button {
     color: #FFFFFF;
 }
 
-.primary:hover {
-    background: #80613B;
-}
+.primary:hover { background: #80613B; }
 
 .secondary {
     background: transparent;
     color: var(--accent);
 }
 
-.secondary:hover {
-    background: var(--hover);
-}
+.secondary:hover { background: var(--hover); }
 
 .form-footer {
     text-align: center;
@@ -315,27 +299,45 @@ button {
     margin-top: 28px;
 }
 
+.visual-group {
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    margin-top: 22px;
+}
+
+.visual-group:first-of-type {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.visual-group h3 {
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.visual-field {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.visual-field .field.full { grid-column: 1 / -1; }
+
 @media (max-width: 650px) {
     main {
         margin-top: 30px;
         padding: 0 15px;
     }
 
-    .fields {
-        grid-template-columns: 1fr;
-    }
+    .fields, .visual-field { grid-template-columns: 1fr; }
 
-    .theme-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    .theme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    .section {
-        padding: 19px;
-    }
+    .section { padding: 19px; }
 
-    h1 {
-        font-size: 36px;
-    }
+    h1 { font-size: 36px; }
 }
 </style>
 </head>
@@ -445,8 +447,8 @@ button {
 
             <div class="fields">
                 <div class="field">
-                    <label for="species">Raça ou espécie <span class="optional">Opcional</span></label>
-                    <input id="species" name="species">
+                    <label for="species">Raça ou espécie *</label>
+                    <input id="species" name="species" required maxlength="120" placeholder="Ex.: humano, elfo, anão, draconato ou uma espécie criada por você.">
                 </div>
 
                 <div class="field">
@@ -635,70 +637,288 @@ button {
         <section class="section">
             <div class="section-heading">
                 <h2>Criador de prompt visual</h2>
-                <p>Responda às perguntas para montar uma descrição visual do personagem que poderá ser usada em uma ferramenta de geração de imagens.</p>
+                <p>Monte a aparência do personagem. As opções são sugestões: você pode complementar ou descrever algo diferente sempre que quiser.</p>
             </div>
 
-            <div class="fields">
-                <div class="field full">
-                    <label for="visualStyle">Estilo artístico desejado <span class="optional">Opcional</span></label>
-                    <select id="visualStyle">
-                        <option value="">Selecione um estilo</option>
-                        <option>Ilustração clássica de RPG</option>
-                        <option>Fantasia épica</option>
-                        <option>Arte de quadrinhos</option>
-                        <option>Realismo</option>
-                        <option>Realismo sombrio</option>
-                        <option>Anime e mangá</option>
-                        <option>Concept art</option>
-                        <option>Outro estilo</option>
-                    </select>
-                </div>
+            <div class="field full">
+                <label for="visualStyle">Estilo artístico desejado <span class="optional">Opcional</span></label>
+                <select id="visualStyle">
+                    <option value="">Selecione um estilo</option>
+                    <option>Ilustração clássica de RPG</option>
+                    <option>Fantasia épica</option>
+                    <option>Arte de quadrinhos</option>
+                    <option>Realismo</option>
+                    <option>Realismo sombrio</option>
+                    <option>Anime e mangá</option>
+                    <option>Concept art</option>
+                    <option>Outro estilo</option>
+                </select>
+            </div>
 
-                <div class="field full">
-                    <label for="visualAppearance">Aparência física e rosto <span class="optional">Opcional</span></label>
-                    <textarea id="visualAppearance" placeholder="Descreva rosto, cabelo, olhos, pele, idade aparente e outros detalhes."></textarea>
-                </div>
+            <div class="visual-group">
+                <h3>1. Corpo</h3>
+                <div class="visual-field">
+                    <div class="field">
+                        <label for="bodyBuild">Constituição física</label>
+                        <select id="bodyBuild">
+                            <option value="">Selecione</option>
+                            <option>Muito magro</option><option>Magro</option><option>Esguio</option>
+                            <option>Mediano</option><option>Robusto</option><option>Acima do peso</option>
+                            <option>Musculoso</option><option>Muito musculoso</option><option>Corpulento</option>
+                        </select>
+                        <input id="bodyBuildExtra" placeholder="Ou descreva de outra forma">
+                    </div>
 
-                <div class="field full">
-                    <label for="visualClothing">Roupas e vestimentas <span class="optional">Opcional</span></label>
-                    <textarea id="visualClothing" placeholder="Descreva roupas, armaduras, tecidos, cores e acessórios."></textarea>
-                </div>
+                    <div class="field">
+                        <label for="bodyHeight">Altura</label>
+                        <select id="bodyHeight">
+                            <option value="">Selecione</option>
+                            <option>Muito baixo</option><option>Baixo</option><option>Mediano</option>
+                            <option>Alto</option><option>Muito alto</option>
+                        </select>
+                        <input id="bodyHeightExtra" placeholder="Ou informe a altura / complemente">
+                    </div>
 
-                <div class="field full">
-                    <label for="visualPose">Pose e expressão <span class="optional">Opcional</span></label>
-                    <textarea id="visualPose" placeholder="Como está posicionado? Qual expressão transmite?"></textarea>
-                </div>
+                    <div class="field">
+                        <label for="bodyAge">Faixa etária aparente</label>
+                        <select id="bodyAge">
+                            <option value="">Selecione</option>
+                            <option>Criança</option><option>Adolescente</option><option>Jovem adulto</option>
+                            <option>Adulto</option><option>Meia-idade</option><option>Idoso</option><option>Muito idoso</option>
+                        </select>
+                        <input id="bodyAgeExtra" placeholder="Ou descreva de outra forma">
+                    </div>
 
-                <div class="field full">
-                    <label for="visualEquipment">Armas e objetos em destaque <span class="optional">Opcional</span></label>
-                    <textarea id="visualEquipment"></textarea>
+                    <div class="field">
+                        <label for="bodyPosture">Postura corporal</label>
+                        <select id="bodyPosture">
+                            <option value="">Selecione</option>
+                            <option>Ereta</option><option>Curvada</option><option>Rígida</option>
+                            <option>Relaxada</option><option>Imponente</option><option>Debilitada</option>
+                        </select>
+                        <input id="bodyPostureExtra" placeholder="Ou descreva de outra forma">
+                    </div>
                 </div>
+            </div>
 
-                <div class="field full">
-                    <label for="visualEnvironment">Cenário e ambiente <span class="optional">Opcional</span></label>
-                    <textarea id="visualEnvironment" placeholder="Onde o personagem está? Descreva o ambiente ao redor."></textarea>
+            <div class="visual-group">
+                <h3>2. Rosto</h3>
+                <div class="visual-field">
+                    <div class="field">
+                        <label for="faceShape">Formato do rosto</label>
+                        <select id="faceShape">
+                            <option value="">Selecione</option>
+                            <option>Oval</option><option>Redondo</option><option>Quadrado</option>
+                            <option>Triangular</option><option>Alongado</option><option>Angular</option>
+                        </select>
+                        <input id="faceShapeExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="eyeShape">Formato dos olhos</label>
+                        <select id="eyeShape">
+                            <option value="">Selecione</option>
+                            <option>Pequenos</option><option>Grandes</option><option>Amendoados</option>
+                            <option>Arredondados</option><option>Fundos</option><option>Estreitos</option>
+                        </select>
+                        <input id="eyeShapeExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="eyeColor">Cor dos olhos</label>
+                        <select id="eyeColor">
+                            <option value="">Selecione</option>
+                            <option>Castanhos</option><option>Pretos</option><option>Azuis</option>
+                            <option>Verdes</option><option>Cinzentos</option><option>Âmbar</option>
+                            <option>Heterocromia</option><option>Sobrenaturais</option>
+                        </select>
+                        <input id="eyeColorExtra" placeholder="Ou descreva a cor / efeito">
+                    </div>
+
+                    <div class="field">
+                        <label for="noseShape">Nariz</label>
+                        <select id="noseShape">
+                            <option value="">Selecione</option>
+                            <option>Pequeno</option><option>Médio</option><option>Grande</option>
+                            <option>Fino</option><option>Largo</option><option>Arrebitado</option><option>Aquilino</option>
+                        </select>
+                        <input id="noseShapeExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="mouthShape">Boca e lábios</label>
+                        <select id="mouthShape">
+                            <option value="">Selecione</option>
+                            <option>Boca pequena</option><option>Boca média</option><option>Boca larga</option>
+                            <option>Lábios finos</option><option>Lábios grossos</option>
+                        </select>
+                        <input id="mouthShapeExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="ears">Orelhas</label>
+                        <select id="ears">
+                            <option value="">Selecione</option>
+                            <option>Pequenas</option><option>Médias</option><option>Grandes</option>
+                            <option>Pontudas</option><option>Alongadas</option><option>Caídas</option>
+                        </select>
+                        <input id="earsExtra" placeholder="Ou descreva de outra forma">
+                    </div>
                 </div>
+            </div>
 
-                <div class="field full">
-                    <label for="visualLighting">Iluminação e atmosfera <span class="optional">Opcional</span></label>
-                    <textarea id="visualLighting" placeholder="Luz natural, sombras dramáticas, névoa, ambiente sombrio etc."></textarea>
+            <div class="visual-group">
+                <h3>3. Cabelos e pelos</h3>
+                <div class="visual-field">
+                    <div class="field">
+                        <label for="hairLength">Comprimento do cabelo</label>
+                        <select id="hairLength">
+                            <option value="">Selecione</option>
+                            <option>Careca</option><option>Raspado</option><option>Curto</option>
+                            <option>Médio</option><option>Longo</option><option>Muito longo</option>
+                        </select>
+                        <input id="hairLengthExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="hairTexture">Textura do cabelo</label>
+                        <select id="hairTexture">
+                            <option value="">Selecione</option>
+                            <option>Liso</option><option>Ondulado</option><option>Cacheado</option><option>Crespo</option>
+                        </select>
+                        <input id="hairTextureExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="hairColor">Cor do cabelo</label>
+                        <select id="hairColor">
+                            <option value="">Selecione</option>
+                            <option>Preto</option><option>Castanho</option><option>Loiro</option>
+                            <option>Ruivo</option><option>Grisalho</option><option>Branco</option>
+                            <option>Colorido</option><option>Incomum ou fantástico</option>
+                        </select>
+                        <input id="hairColorExtra" placeholder="Ou descreva a cor / efeito">
+                    </div>
+
+                    <div class="field">
+                        <label for="hairStyle">Estilo do cabelo</label>
+                        <select id="hairStyle">
+                            <option value="">Selecione</option>
+                            <option>Solto</option><option>Preso</option><option>Tranças</option>
+                            <option>Coque</option><option>Moicano</option><option>Dreadlocks</option>
+                        </select>
+                        <input id="hairStyleExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field">
+                        <label for="facialHair">Barba e bigode</label>
+                        <select id="facialHair">
+                            <option value="">Selecione</option>
+                            <option>Sem pelos faciais</option><option>Barba curta</option><option>Barba cheia</option>
+                            <option>Barba longa</option><option>Cavanhaque</option><option>Bigode</option><option>Costeletas</option>
+                        </select>
+                        <input id="facialHairExtra" placeholder="Ou descreva de outra forma">
+                    </div>
                 </div>
+            </div>
 
-                <div class="field full">
-                    <label for="visualComposition">Enquadramento e composição <span class="optional">Opcional</span></label>
-                    <select id="visualComposition">
-                        <option value="">Selecione o enquadramento</option>
-                        <option>Retrato de rosto</option>
-                        <option>Da cintura para cima</option>
-                        <option>Corpo inteiro</option>
-                        <option>Personagem em ação</option>
-                        <option>Cena cinematográfica</option>
-                    </select>
+            <div class="visual-group">
+                <h3>4. Pele</h3>
+                <div class="visual-field">
+                    <div class="field">
+                        <label for="skinTone">Tonalidade da pele</label>
+                        <select id="skinTone">
+                            <option value="">Selecione</option>
+                            <option>Muito clara</option><option>Clara</option><option>Intermediária</option>
+                            <option>Morena</option><option>Escura</option><option>Muito escura</option>
+                        </select>
+                        <input id="skinToneExtra" placeholder="Ou descreva a tonalidade">
+                    </div>
+
+                    <div class="field">
+                        <label for="skinTexture">Textura da pele</label>
+                        <select id="skinTexture">
+                            <option value="">Selecione</option>
+                            <option>Lisa</option><option>Áspera</option><option>Enrugada</option>
+                            <option>Escamosa</option><option>Marcada</option>
+                        </select>
+                        <input id="skinTextureExtra" placeholder="Ou descreva de outra forma">
+                    </div>
+
+                    <div class="field full">
+                        <label for="skinDetails">Detalhes da pele</label>
+                        <input id="skinDetails" placeholder="Ex.: sardas, pintas, manchas, cicatrizes, tatuagens ou marcas sobrenaturais.">
+                    </div>
                 </div>
+            </div>
 
+            <div class="visual-group">
+                <h3>5. Vestuário e elementos visuais</h3>
+                <div class="fields">
+                    <div class="field full">
+                        <label for="visualClothing">Roupas e vestimentas</label>
+                        <textarea id="visualClothing" placeholder="Descreva roupas, tecidos, cores, estilo e estado de conservação."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="visualArmor">Armaduras e proteções</label>
+                        <textarea id="visualArmor" placeholder="Descreva o tipo, material, aparência e detalhes da armadura ou proteção."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="visualEquipment">Armas e objetos em destaque</label>
+                        <textarea id="visualEquipment" placeholder="Descreva armas, equipamentos, acessórios, joias ou objetos que devem aparecer."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="visualMarks">Marcas e particularidades</label>
+                        <textarea id="visualMarks" placeholder="Cicatrizes, tatuagens, deformidades, símbolos ou características visuais únicas."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-group">
+                <h3>6. Detalhes únicos</h3>
+                <p>O que mais torna seu personagem único? Acrescente aqui qualquer detalhe especial sobre sua aparência que não tenha sido contemplado nas opções anteriores.</p>
                 <div class="field full">
-                    <label for="visualExtra">Outros detalhes visuais <span class="optional">Opcional</span></label>
-                    <textarea id="visualExtra"></textarea>
+                    <textarea id="visualExtra" placeholder="Descreva os detalhes especiais que você gostaria de acrescentar."></textarea>
+                </div>
+            </div>
+
+            <div class="visual-group">
+                <h3>Composição da imagem</h3>
+                <div class="fields">
+                    <div class="field">
+                        <label for="visualPose">Pose</label>
+                        <textarea id="visualPose" placeholder="Descreva a posição do corpo e a atitude do personagem."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="visualExpression">Expressão facial</label>
+                        <textarea id="visualExpression" placeholder="Descreva a expressão e o que ela transmite."></textarea>
+                    </div>
+
+                    <div class="field full">
+                        <label for="visualEnvironment">Cenário e ambiente</label>
+                        <textarea id="visualEnvironment" placeholder="Onde o personagem está? Descreva o ambiente ao redor."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="visualLighting">Iluminação e atmosfera</label>
+                        <textarea id="visualLighting" placeholder="Luz natural, sombras dramáticas, névoa, atmosfera sombria etc."></textarea>
+                    </div>
+
+                    <div class="field">
+                        <label for="visualComposition">Enquadramento</label>
+                        <select id="visualComposition">
+                            <option value="">Selecione o enquadramento</option>
+                            <option>Retrato de rosto</option>
+                            <option>Da cintura para cima</option>
+                            <option>Corpo inteiro</option>
+                            <option>Personagem em ação</option>
+                            <option>Cena cinematográfica</option>
+                        </select>
+                    </div>
                 </div>
             </div>
 
@@ -801,38 +1021,67 @@ imagePreview.addEventListener('error', () => {
     imagePreview.style.display = 'none';
 });
 
-// Gerador de prompt visual
+// Gerador de prompt visual: inclui automaticamente nome e raça/espécie.
 document.getElementById('generatePrompt').addEventListener('click', () => {
-    const fields = [
-        ['Estilo artístico', 'visualStyle'],
-        ['Aparência física', 'visualAppearance'],
-        ['Roupas e vestimentas', 'visualClothing'],
-        ['Pose e expressão', 'visualPose'],
-        ['Armas e objetos', 'visualEquipment'],
-        ['Cenário', 'visualEnvironment'],
-        ['Iluminação e atmosfera', 'visualLighting'],
-        ['Enquadramento', 'visualComposition'],
-        ['Detalhes adicionais', 'visualExtra']
-    ];
-
-    const name = document.getElementById('name').value.trim();
     const parts = [];
+    const name = document.getElementById('name').value.trim();
+    const species = document.getElementById('species').value.trim();
 
     if (name) parts.push('Personagem: ' + name + '.');
+    if (species) parts.push('Raça ou espécie: ' + species + '.');
 
-    fields.forEach(([label, id]) => {
-        const value = document.getElementById(id).value.trim();
+    const style = document.getElementById('visualStyle').value.trim();
+    if (style) parts.push('Estilo artístico: ' + style + '.');
 
-        if (value) {
-            parts.push(label + ': ' + value + '.');
-        }
+    const pairedFields = [
+        ['Constituição física','bodyBuild','bodyBuildExtra'],
+        ['Altura','bodyHeight','bodyHeightExtra'],
+        ['Faixa etária aparente','bodyAge','bodyAgeExtra'],
+        ['Postura corporal','bodyPosture','bodyPostureExtra'],
+        ['Formato do rosto','faceShape','faceShapeExtra'],
+        ['Formato dos olhos','eyeShape','eyeShapeExtra'],
+        ['Cor dos olhos','eyeColor','eyeColorExtra'],
+        ['Nariz','noseShape','noseShapeExtra'],
+        ['Boca e lábios','mouthShape','mouthShapeExtra'],
+        ['Orelhas','ears','earsExtra'],
+        ['Comprimento do cabelo','hairLength','hairLengthExtra'],
+        ['Textura do cabelo','hairTexture','hairTextureExtra'],
+        ['Cor do cabelo','hairColor','hairColorExtra'],
+        ['Estilo do cabelo','hairStyle','hairStyleExtra'],
+        ['Barba e bigode','facialHair','facialHairExtra'],
+        ['Tonalidade da pele','skinTone','skinToneExtra'],
+        ['Textura da pele','skinTexture','skinTextureExtra']
+    ];
+
+    pairedFields.forEach(([label, selectId, extraId]) => {
+        const selected = document.getElementById(selectId).value.trim();
+        const extra = document.getElementById(extraId).value.trim();
+        const value = [selected, extra].filter(Boolean).join('; ');
+        if (value) parts.push(label + ': ' + value + '.');
     });
 
-    const result = parts.length
+    const textFields = [
+        ['Detalhes da pele','skinDetails'],
+        ['Roupas e vestimentas','visualClothing'],
+        ['Armaduras e proteções','visualArmor'],
+        ['Armas e objetos em destaque','visualEquipment'],
+        ['Marcas e particularidades','visualMarks'],
+        ['Detalhes únicos','visualExtra'],
+        ['Pose','visualPose'],
+        ['Expressão facial','visualExpression'],
+        ['Cenário','visualEnvironment'],
+        ['Iluminação e atmosfera','visualLighting'],
+        ['Enquadramento','visualComposition']
+    ];
+
+    textFields.forEach(([label, id]) => {
+        const value = document.getElementById(id).value.trim();
+        if (value) parts.push(label + ': ' + value + '.');
+    });
+
+    document.getElementById('promptResult').textContent = parts.length
         ? parts.join('\n\n')
         : 'Preencha pelo menos uma pergunta para gerar o prompt.';
-
-    document.getElementById('promptResult').textContent = result;
 });
 
 // Copiar prompt
@@ -857,6 +1106,12 @@ document.getElementById('characterForm').addEventListener('submit', event => {
     event.preventDefault();
 
     const themes = [...document.querySelectorAll('#themes input:checked')];
+
+    if (!document.getElementById('species').value.trim()) {
+        alert('Informe a raça ou espécie do personagem.');
+        document.getElementById('species').focus();
+        return;
+    }
 
     if (themes.length === 0) {
         alert('Selecione pelo menos um tema ou estilo de RPG.');
