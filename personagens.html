@@ -935,7 +935,7 @@ button {
             </div>
         </section>
 
-        <!-- IMAGEM -->
+                <!-- IMAGEM -->
         <section class="section">
             <div class="section-heading">
                 <h2>Imagem do personagem</h2>
@@ -967,13 +967,20 @@ button {
         </div>
 
         <div class="form-footer">
-            O envio ao banco de dados será habilitado na próxima etapa.
+            Os cadastros são enviados ao banco de dados e ficam aguardando análise da administração.
         </div>
 
     </form>
 </main>
 
+<!-- Supabase JS v2 -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+// Conexão com o Supabase
+const SUPABASE_URL = "https://jpcpfwbczdhwehyantuw.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uJo1Lj5tZEgMTnMNU_cDPw_zF7e3fuz";
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 // Seleção de imagem: upload ou endereço
 const imageModes = document.querySelectorAll('input[name="imageMode"]');
 const uploadArea = document.getElementById('uploadArea');
@@ -1101,13 +1108,16 @@ document.getElementById('copyPrompt').addEventListener('click', async () => {
     }
 });
 
-// Formulário ainda sem conexão com o banco
-document.getElementById('characterForm').addEventListener('submit', event => {
+// Cadastro real no Supabase
+document.getElementById('characterForm').addEventListener('submit', async event => {
     event.preventDefault();
 
-    const themes = [...document.querySelectorAll('#themes input:checked')];
+    const form = event.currentTarget;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const themes = [...document.querySelectorAll('#themes input:checked')].map(input => input.value);
+    const species = document.getElementById('species').value.trim();
 
-    if (!document.getElementById('species').value.trim()) {
+    if (!species) {
         alert('Informe a raça ou espécie do personagem.');
         document.getElementById('species').focus();
         return;
@@ -1119,7 +1129,159 @@ document.getElementById('characterForm').addEventListener('submit', event => {
         return;
     }
 
-    alert('A interface está funcionando! O envio ao Supabase será conectado na próxima etapa.');
+    const value = name => {
+        const element = form.elements.namedItem(name);
+        return element && typeof element.value === 'string'
+            ? (element.value.trim() || null)
+            : null;
+    };
+
+    const visualDetails = {};
+    const visualIds = [
+        'visualStyle',
+        'bodyBuild', 'bodyBuildExtra', 'bodyHeight', 'bodyHeightExtra',
+        'bodyAge', 'bodyAgeExtra', 'bodyPosture', 'bodyPostureExtra',
+        'faceShape', 'faceShapeExtra', 'eyeShape', 'eyeShapeExtra',
+        'eyeColor', 'eyeColorExtra', 'noseShape', 'noseShapeExtra',
+        'mouthShape', 'mouthShapeExtra', 'ears', 'earsExtra',
+        'hairLength', 'hairLengthExtra', 'hairTexture', 'hairTextureExtra',
+        'hairColor', 'hairColorExtra', 'hairStyle', 'hairStyleExtra',
+        'facialHair', 'facialHairExtra', 'skinTone', 'skinToneExtra',
+        'skinTexture', 'skinTextureExtra', 'skinDetails',
+        'visualClothing', 'visualArmor', 'visualEquipment', 'visualMarks',
+        'visualExtra', 'visualPose', 'visualExpression',
+        'visualEnvironment', 'visualLighting', 'visualComposition'
+    ];
+
+    visualIds.forEach(id => {
+        const element = document.getElementById(id);
+        if (element && element.value.trim()) {
+            visualDetails[id] = element.value.trim();
+        }
+    });
+
+    const visualPrompt = document.getElementById('promptResult').textContent.trim();
+    const imageMode = form.querySelector('input[name="imageMode"]:checked')?.value;
+    const selectedFile = imageMode === 'upload' ? imageFile.files[0] : null;
+    const enteredImageUrl = imageMode === 'url' ? imageUrl.value.trim() : '';
+
+    if (selectedFile) {
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+        if (!allowedTypes.includes(selectedFile.type)) {
+            alert('Formato de imagem não permitido. Use JPG, PNG, WEBP ou GIF.');
+            return;
+        }
+        if (selectedFile.size > 5 * 1024 * 1024) {
+            alert('A imagem deve ter no máximo 5 MB.');
+            return;
+        }
+    }
+
+    if (enteredImageUrl) {
+        try {
+            const parsedUrl = new URL(enteredImageUrl);
+            if (!['http:', 'https:'].includes(parsedUrl.protocol)) throw new Error();
+        } catch {
+            alert('Informe um endereço de imagem válido, começando com http:// ou https://.');
+            imageUrl.focus();
+            return;
+        }
+    }
+
+    const payload = {
+        name: value('name'),
+        creator_name: value('creator_name'),
+        themes,
+        nickname: value('nickname'),
+        rpg_system: value('rpg_system'),
+        universe: value('universe'),
+        game_master: value('game_master'),
+        species,
+        apparent_age: value('apparent_age'),
+        gender: value('gender'),
+        height: value('height'),
+        physical_build: value('physical_build'),
+        occupation: value('occupation'),
+        personality: value('personality'),
+        skills: value('skills'),
+        special_abilities: value('special_abilities'),
+        marks_and_traits: value('marks_and_traits'),
+        origin: value('origin'),
+        backstory: value('backstory'),
+        motivations: value('motivations'),
+        objectives: value('objectives'),
+        fears_and_weaknesses: value('fears_and_weaknesses'),
+        secrets: value('secrets'),
+        weapons: value('weapons'),
+        armor_and_protection: value('armor_and_protection'),
+        equipment: value('equipment'),
+        special_items: value('special_items'),
+        currency_and_resources: value('currency_and_resources'),
+        other_items: value('other_items'),
+        allies: value('allies'),
+        enemies_and_rivals: value('enemies_and_rivals'),
+        family: value('family'),
+        friendships: value('friendships'),
+        romantic_relationships: value('romantic_relationships'),
+        mentors_and_apprentices: value('mentors_and_apprentices'),
+        organizations: value('organizations'),
+        animal_companions: value('animal_companions'),
+        other_relationships: value('other_relationships'),
+        image_url: enteredImageUrl || null,
+        image_path: null,
+        visual_details: visualDetails,
+        visual_prompt: visualPrompt && !visualPrompt.startsWith('O prompt visual') ? visualPrompt : null
+    };
+
+    submitButton.disabled = true;
+    submitButton.textContent = 'Enviando...';
+
+    try {
+        // Se houver arquivo, envia primeiro para o bucket privado.
+        if (selectedFile) {
+            const extensions = {
+                'image/jpeg': 'jpg',
+                'image/png': 'png',
+                'image/webp': 'webp',
+                'image/gif': 'gif'
+            };
+            const extension = extensions[selectedFile.type];
+            const uniqueName = (window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`);
+            const storagePath = `incoming/${uniqueName}.${extension}`;
+
+            const { error: uploadError } = await supabaseClient
+                .storage
+                .from('character-images')
+                .upload(storagePath, selectedFile, {
+                    cacheControl: '3600',
+                    contentType: selectedFile.type,
+                    upsert: false
+                });
+
+            if (uploadError) throw uploadError;
+            payload.image_path = storagePath;
+        }
+
+        // Não solicitamos .select(): visitantes anônimos não têm permissão de leitura.
+        const { error: insertError } = await supabaseClient
+            .from('characters')
+            .insert([payload]);
+
+        if (insertError) throw insertError;
+
+        alert('Personagem cadastrado com sucesso! Seu envio ficará aguardando análise da administração.');
+        form.reset();
+    } catch (error) {
+        console.error('Erro ao cadastrar personagem:', error);
+        alert(
+            'Não foi possível concluir o cadastro.\n\n' +
+            (error.message || 'Erro desconhecido') +
+            '\n\nSe você enviou uma imagem, ela pode ter sido armazenada mesmo que o cadastro não tenha sido concluído. Entre em contato com a administração antes de tentar várias vezes.'
+        );
+    } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Cadastrar personagem';
+    }
 });
 
 // Limpeza da prévia ao limpar formulário
