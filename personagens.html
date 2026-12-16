@@ -923,19 +923,11 @@ button {
             </div>
 
             <div class="actions">
-                <button type="button" class="primary" id="generatePrompt">Gerar prompt visual</button>
-            </div>
-
-            <div class="prompt-result" id="promptResult">
-                O prompt visual aparecerá aqui depois que você responder às perguntas.
-            </div>
-
-            <div class="actions">
-                <button type="button" class="secondary" id="copyPrompt">Copiar prompt</button>
+                <button type="button" class="secondary" id="copyPrompt">Copiar prompt visual</button>
             </div>
         </section>
 
-                <!-- IMAGEM -->
+        <!-- IMAGEM -->
         <section class="section">
             <div class="section-heading">
                 <h2>Imagem do personagem</h2>
@@ -1028,14 +1020,27 @@ imagePreview.addEventListener('error', () => {
     imagePreview.style.display = 'none';
 });
 
-// Gerador de prompt visual: inclui automaticamente nome e raça/espécie.
-document.getElementById('generatePrompt').addEventListener('click', () => {
+// Monta o prompt visual automaticamente a partir das respostas do formulário.
+// O texto fica apenas em memória: não é exibido na página.
+function buildVisualPrompt() {
     const parts = [];
     const name = document.getElementById('name').value.trim();
+    const creator = document.getElementById('creator').value.trim();
     const species = document.getElementById('species').value.trim();
+    const gender = document.getElementById('gender').value.trim();
+    const nickname = document.getElementById('nickname').value.trim();
+    const apparentAge = document.getElementById('age').value.trim();
+    const height = document.getElementById('height').value.trim();
+    const physicalBuild = document.getElementById('build').value.trim();
 
     if (name) parts.push('Personagem: ' + name + '.');
+    if (creator) parts.push('Criador/jogador: ' + creator + '.');
+    if (nickname) parts.push('Apelido ou título: ' + nickname + '.');
     if (species) parts.push('Raça ou espécie: ' + species + '.');
+    if (gender) parts.push('Gênero: ' + gender + '.');
+    if (apparentAge) parts.push('Idade aparente: ' + apparentAge + '.');
+    if (height) parts.push('Altura: ' + height + '.');
+    if (physicalBuild) parts.push('Porte físico: ' + physicalBuild + '.');
 
     const style = document.getElementById('visualStyle').value.trim();
     if (style) parts.push('Estilo artístico: ' + style + '.');
@@ -1086,25 +1091,46 @@ document.getElementById('generatePrompt').addEventListener('click', () => {
         if (value) parts.push(label + ': ' + value + '.');
     });
 
-    document.getElementById('promptResult').textContent = parts.length
-        ? parts.join('\n\n')
-        : 'Preencha pelo menos uma pergunta para gerar o prompt.';
+    return parts.join('\n\n');
+}
+
+let currentVisualPrompt = '';
+
+// Mantém o prompt atualizado enquanto a pessoa preenche o formulário.
+const characterForm = document.getElementById('characterForm');
+characterForm.addEventListener('input', () => {
+    currentVisualPrompt = buildVisualPrompt();
+});
+characterForm.addEventListener('change', () => {
+    currentVisualPrompt = buildVisualPrompt();
 });
 
-// Copiar prompt
+// Copiar prompt visual, mesmo que a pessoa nunca tenha clicado em outro botão.
 document.getElementById('copyPrompt').addEventListener('click', async () => {
-    const text = document.getElementById('promptResult').textContent;
+    currentVisualPrompt = buildVisualPrompt();
 
-    if (!text || text.startsWith('O prompt visual')) {
-        alert('Gere o prompt antes de copiar.');
+    if (!currentVisualPrompt) {
+        alert('Preencha pelo menos uma das perguntas da descrição visual antes de copiar.');
         return;
     }
 
     try {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(currentVisualPrompt);
         alert('Prompt copiado!');
     } catch {
-        alert('Não foi possível copiar automaticamente. Selecione e copie o texto manualmente.');
+        const temp = document.createElement('textarea');
+        temp.value = currentVisualPrompt;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.append(temp);
+        temp.select();
+        const copied = document.execCommand('copy');
+        temp.remove();
+
+        alert(copied
+            ? 'Prompt copiado!'
+            : 'Não foi possível copiar automaticamente. Tente novamente pelo navegador.');
     }
 });
 
@@ -1160,7 +1186,8 @@ document.getElementById('characterForm').addEventListener('submit', async event 
         }
     });
 
-    const visualPrompt = document.getElementById('promptResult').textContent.trim();
+    const visualPrompt = buildVisualPrompt();
+    currentVisualPrompt = visualPrompt;
     const imageMode = form.querySelector('input[name="imageMode"]:checked')?.value;
     const selectedFile = imageMode === 'upload' ? imageFile.files[0] : null;
     const enteredImageUrl = imageMode === 'url' ? imageUrl.value.trim() : '';
@@ -1230,7 +1257,7 @@ document.getElementById('characterForm').addEventListener('submit', async event 
         image_url: enteredImageUrl || null,
         image_path: null,
         visual_details: visualDetails,
-        visual_prompt: visualPrompt && !visualPrompt.startsWith('O prompt visual') ? visualPrompt : null
+        visual_prompt: visualPrompt || null
     };
 
     submitButton.disabled = true;
@@ -1269,13 +1296,12 @@ document.getElementById('characterForm').addEventListener('submit', async event 
 
         if (insertError) throw insertError;
 
-        alert('Obrigado RPGista, envio feito com sucesso!');
-
-window.location.href = 'index.html';
+        alert('Personagem cadastrado com sucesso! Seu envio ficará aguardando análise da administração.');
+        form.reset();
     } catch (error) {
         console.error('Erro ao cadastrar personagem:', error);
         alert(
-            'Não foi possível concluir o cadastro.\n\n' +
+            'Não foi possível concluir o cadastro.\\n\\n' +
             (error.message || 'Erro desconhecido') +
             '\n\nSe você enviou uma imagem, ela pode ter sido armazenada mesmo que o cadastro não tenha sido concluído. Entre em contato com a administração antes de tentar várias vezes.'
         );
@@ -1292,8 +1318,7 @@ document.getElementById('characterForm').addEventListener('reset', () => {
         imagePreview.removeAttribute('src');
         uploadArea.hidden = false;
         urlArea.hidden = true;
-        document.getElementById('promptResult').textContent =
-            'O prompt visual aparecerá aqui depois que você responder às perguntas.';
+        currentVisualPrompt = '';
     }, 0);
 });
 </script>

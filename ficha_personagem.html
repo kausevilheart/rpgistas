@@ -217,7 +217,13 @@ function buildPromptFromRecord(record){
  const details=record.visual_details||{};
  const parts=[];
  if(record.name)parts.push('Personagem: '+record.name+'.');
+ if(record.creator_name)parts.push('Criador/jogador: '+record.creator_name+'.');
+ if(record.nickname)parts.push('Apelido ou título: '+record.nickname+'.');
  if(record.species)parts.push('Raça ou espécie: '+record.species+'.');
+ if(record.gender)parts.push('Gênero: '+record.gender+'.');
+ if(record.apparent_age)parts.push('Idade aparente: '+record.apparent_age+'.');
+ if(record.height)parts.push('Altura: '+record.height+'.');
+ if(record.physical_build)parts.push('Porte físico: '+record.physical_build+'.');
  const style=details.visualStyle;
  if(style)parts.push('Estilo artístico: '+style+'.');
  const paired=[
@@ -289,9 +295,23 @@ async function loadCharacter(){
   || promptSalvo.startsWith('O prompt visual aparecerá aqui')
   || promptSalvo.startsWith('Preencha pelo menos uma pergunta')
   || promptSalvo.startsWith('Preencha pelo menos uma das perguntas');
- const promptIndividual=(!promptAntigoOuVazio)
+ let promptIndividual=(!promptAntigoOuVazio)
   ? promptSalvo
   : buildPromptFromRecord(data);
+ // Garante os dados de identificação também em prompts antigos já salvos.
+ const identityLines=[];
+ const identityFields=[
+  ['Criador/jogador','creator_name'],
+  ['Apelido ou título','nickname'],
+  ['Gênero','gender'],
+  ['Idade aparente','apparent_age'],
+  ['Altura','height'],
+  ['Porte físico','physical_build']
+ ];
+ identityFields.forEach(([label,key])=>{
+  if(data[key] && !promptIndividual.includes(label+':')) identityLines.push(label+': '+data[key]+'.');
+ });
+ if(identityLines.length) promptIndividual=identityLines.join('\n\n')+'\n\n'+promptIndividual;
  if(promptIndividual){
   promptAction.classList.remove('hidden');
   $('copyPromptButton').onclick=async()=>{
