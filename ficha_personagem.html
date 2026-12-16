@@ -284,8 +284,13 @@ async function loadCharacter(){
  $('characterName').textContent=data.name||'Personagem sem nome';
  $('characterMeta').textContent=[data.species,data.creator_name,data.created_at?new Date(data.created_at).toLocaleString('pt-BR'):null].filter(Boolean).join(' · ');
  const promptAction=$('promptAction');
- const promptIndividual=(data.visual_prompt&&String(data.visual_prompt).trim())
-  ? data.visual_prompt
+ const promptSalvo=String(data.visual_prompt||'').trim();
+ const promptAntigoOuVazio=!promptSalvo
+  || promptSalvo.startsWith('O prompt visual aparecerá aqui')
+  || promptSalvo.startsWith('Preencha pelo menos uma pergunta')
+  || promptSalvo.startsWith('Preencha pelo menos uma das perguntas');
+ const promptIndividual=(!promptAntigoOuVazio)
+  ? promptSalvo
   : buildPromptFromRecord(data);
  if(promptIndividual){
   promptAction.classList.remove('hidden');
