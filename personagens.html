@@ -1,0 +1,884 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personagens | RPGistas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --background: #E8E6E0;
+    --card: #F3F1EB;
+    --accent: #987546;
+    --heading: #252420;
+    --text: #716D65;
+    --border: #CBC6BB;
+    --hover: #EAE5DA;
+    --white: #FFFFFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #FFFFFF;
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+header {
+    border-bottom: 1px solid var(--border);
+    background: var(--white);
+}
+
+.header-inner {
+    max-width: 1120px;
+    margin: auto;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--heading);
+    text-decoration: none;
+}
+
+.brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.back-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+main {
+    max-width: 920px;
+    margin: 48px auto 80px;
+    padding: 0 24px;
+}
+
+.intro {
+    margin-bottom: 34px;
+}
+
+.eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+h1, h2, h3 {
+    color: var(--heading);
+    font-family: 'Cormorant Garamond', serif;
+}
+
+h1 {
+    font-size: 44px;
+    margin: 5px 0;
+}
+
+.intro p {
+    max-width: 650px;
+    margin: 0;
+}
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 27px;
+    margin-bottom: 22px;
+}
+
+.section-heading {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 13px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.section-heading p {
+    margin: 3px 0 0;
+    color: var(--text);
+}
+
+.subheading {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    margin: 24px 0 15px;
+}
+
+.subheading:first-child {
+    margin-top: 0;
+}
+
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.field {
+    min-width: 0;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    color: var(--heading);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.optional {
+    color: var(--text);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+input, textarea, select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #FFFFFF;
+    color: var(--heading);
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    padding: 12px;
+    outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(152,117,70,.12);
+}
+
+textarea {
+    min-height: 105px;
+    resize: vertical;
+}
+
+.hint {
+    font-size: 11px;
+    color: var(--text);
+    margin-top: 5px;
+}
+
+.theme-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: 400;
+    font-size: 12px;
+    margin: 0;
+}
+
+.theme-option:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--hover);
+}
+
+.theme-option input {
+    width: auto;
+    accent-color: var(--accent);
+    margin: 0;
+}
+
+.image-choice {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.image-choice label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    margin: 0;
+}
+
+.image-choice input {
+    width: auto;
+    accent-color: var(--accent);
+}
+
+.image-preview {
+    display: none;
+    max-width: 220px;
+    max-height: 220px;
+    margin-top: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    object-fit: contain;
+}
+
+.prompt-result {
+    background: #FFFFFF;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 20px;
+    white-space: pre-wrap;
+    color: var(--heading);
+    min-height: 90px;
+}
+
+.actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: 1px solid var(--accent);
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.primary {
+    background: var(--accent);
+    color: #FFFFFF;
+}
+
+.primary:hover {
+    background: #80613B;
+}
+
+.secondary {
+    background: transparent;
+    color: var(--accent);
+}
+
+.secondary:hover {
+    background: var(--hover);
+}
+
+.form-footer {
+    text-align: center;
+    color: var(--text);
+    font-size: 12px;
+    margin-top: 28px;
+}
+
+@media (max-width: 650px) {
+    main {
+        margin-top: 30px;
+        padding: 0 15px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    .theme-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .section {
+        padding: 19px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+        <a class="brand" href="index.html">
+            <img src="guardioes_do_abismo.png" alt="">
+            <img src="daedalus.png" alt="">
+            <span class="brand-name">RPGistas</span>
+        </a>
+
+        <a class="back-link" href="index.html">← Página inicial</a>
+    </div>
+</header>
+
+<main>
+
+    <div class="intro">
+        <div class="eyebrow">Compartilhe sua criação</div>
+        <h1>Personagens</h1>
+        <p>Registre seus personagens, suas histórias, características e particularidades. Preencha as informações que desejar e apresente sua criação à comunidade.</p>
+    </div>
+
+    <form id="characterForm">
+
+        <!-- IDENTIFICAÇÃO -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Identificação</h2>
+                <p>Informações básicas sobre o personagem e sua criação.</p>
+            </div>
+
+            <div class="subheading">Dados obrigatórios</div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="name">Nome do personagem *</label>
+                    <input id="name" name="name" required maxlength="150">
+                </div>
+
+                <div class="field">
+                    <label for="creator">Nome do criador/jogador *</label>
+                    <input id="creator" name="creator_name" required maxlength="120">
+                </div>
+
+                <div class="field full">
+                    <label>Temas e estilos de RPG *</label>
+                    <div class="hint">Você pode selecionar mais de uma opção.</div>
+
+                    <div class="theme-grid" id="themes">
+                        <label class="theme-option"><input type="checkbox" value="Fantasia medieval"> Fantasia medieval</label>
+                        <label class="theme-option"><input type="checkbox" value="Fantasia sombria"> Fantasia sombria</label>
+                        <label class="theme-option"><input type="checkbox" value="Horror gótico"> Horror gótico</label>
+                        <label class="theme-option"><input type="checkbox" value="Horror sobrenatural"> Horror sobrenatural</label>
+                        <label class="theme-option"><input type="checkbox" value="Fantasia urbana"> Fantasia urbana</label>
+                        <label class="theme-option"><input type="checkbox" value="Contemporâneo"> Contemporâneo</label>
+                        <label class="theme-option"><input type="checkbox" value="Ficção científica"> Ficção científica</label>
+                        <label class="theme-option"><input type="checkbox" value="Cyberpunk"> Cyberpunk</label>
+                        <label class="theme-option"><input type="checkbox" value="Pós-apocalíptico"> Pós-apocalíptico</label>
+                        <label class="theme-option"><input type="checkbox" value="Histórico"> Histórico</label>
+                        <label class="theme-option"><input type="checkbox" value="Mitológico"> Mitológico</label>
+                        <label class="theme-option"><input type="checkbox" value="Super-heróis"> Super-heróis</label>
+                        <label class="theme-option"><input type="checkbox" value="Steampunk"> Steampunk</label>
+                        <label class="theme-option"><input type="checkbox" value="Faroeste"> Faroeste</label>
+                        <label class="theme-option"><input type="checkbox" value="Investigação"> Investigação</label>
+                        <label class="theme-option"><input type="checkbox" value="Sobrevivência"> Sobrevivência</label>
+                        <label class="theme-option"><input type="checkbox" value="Espacial"> Aventura espacial</label>
+                        <label class="theme-option"><input type="checkbox" value="Outro"> Outro</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subheading">Dados opcionais</div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="nickname">Apelido ou título <span class="optional">Opcional</span></label>
+                    <input id="nickname" name="nickname">
+                </div>
+
+                <div class="field">
+                    <label for="system">Sistema de RPG <span class="optional">Opcional</span></label>
+                    <input id="system" name="rpg_system" placeholder="Ex.: D&D, Vampiro, GURPS...">
+                </div>
+
+                <div class="field">
+                    <label for="universe">Universo ou cenário <span class="optional">Opcional</span></label>
+                    <input id="universe" name="universe">
+                </div>
+
+                <div class="field">
+                    <label for="master">Mestre da campanha <span class="optional">Opcional</span></label>
+                    <input id="master" name="game_master">
+                </div>
+            </div>
+        </section>
+
+        <!-- CARACTERÍSTICAS -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Características</h2>
+                <p>Como é o personagem, como se comporta e o que o distingue.</p>
+            </div>
+
+            <div class="fields">
+                <div class="field">
+                    <label for="species">Raça ou espécie <span class="optional">Opcional</span></label>
+                    <input id="species" name="species">
+                </div>
+
+                <div class="field">
+                    <label for="age">Idade aparente <span class="optional">Opcional</span></label>
+                    <input id="age" name="apparent_age">
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gênero <span class="optional">Opcional</span></label>
+                    <input id="gender" name="gender">
+                </div>
+
+                <div class="field">
+                    <label for="height">Altura <span class="optional">Opcional</span></label>
+                    <input id="height" name="height">
+                </div>
+
+                <div class="field">
+                    <label for="build">Porte físico <span class="optional">Opcional</span></label>
+                    <input id="build" name="physical_build">
+                </div>
+
+                <div class="field">
+                    <label for="occupation">Ocupação ou função <span class="optional">Opcional</span></label>
+                    <input id="occupation" name="occupation">
+                </div>
+
+                <div class="field full">
+                    <label for="personality">Personalidade <span class="optional">Opcional</span></label>
+                    <textarea id="personality" name="personality"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="skills">Habilidades e competências <span class="optional">Opcional</span></label>
+                    <textarea id="skills" name="skills"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="abilities">Poderes e habilidades especiais <span class="optional">Opcional</span></label>
+                    <textarea id="abilities" name="special_abilities"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="marks">Marcas e particularidades <span class="optional">Opcional</span></label>
+                    <textarea id="marks" name="marks_and_traits" placeholder="Cicatrizes, tatuagens, marcas incomuns, uma arma de aparência única, detalhes físicos ou qualquer característica que torne o personagem especial."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTÓRIA -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>História</h2>
+                <p>O passado, as motivações e os objetivos do personagem.</p>
+            </div>
+
+            <div class="fields">
+                <div class="field full">
+                    <label for="origin">Origem <span class="optional">Opcional</span></label>
+                    <textarea id="origin" name="origin"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="history">História e trajetória <span class="optional">Opcional</span></label>
+                    <textarea id="history" name="backstory"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="motivations">Motivações <span class="optional">Opcional</span></label>
+                    <textarea id="motivations" name="motivations"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="objectives">Objetivos <span class="optional">Opcional</span></label>
+                    <textarea id="objectives" name="objectives"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="fears">Medos e fraquezas <span class="optional">Opcional</span></label>
+                    <textarea id="fears" name="fears_and_weaknesses"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="secrets">Segredos <span class="optional">Opcional</span></label>
+                    <textarea id="secrets" name="secrets"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- EQUIPAMENTOS -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Equipamentos e itens</h2>
+                <p>Armas, proteções, objetos e recursos que acompanham o personagem.</p>
+            </div>
+
+            <div class="fields">
+                <div class="field full">
+                    <label for="weapons">Armas <span class="optional">Opcional</span></label>
+                    <textarea id="weapons" name="weapons"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="armor">Armaduras e proteções <span class="optional">Opcional</span></label>
+                    <textarea id="armor" name="armor_and_protection"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="equipment">Equipamentos <span class="optional">Opcional</span></label>
+                    <textarea id="equipment" name="equipment"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="items">Itens especiais <span class="optional">Opcional</span></label>
+                    <textarea id="items" name="special_items"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="resources">Moedas e recursos <span class="optional">Opcional</span></label>
+                    <textarea id="resources" name="currency_and_resources"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="otherItems">Outros objetos <span class="optional">Opcional</span></label>
+                    <textarea id="otherItems" name="other_items"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- RELACIONAMENTOS -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Vínculos e relacionamentos</h2>
+                <p>As pessoas, grupos e criaturas que fazem parte da vida do personagem.</p>
+            </div>
+
+            <div class="fields">
+                <div class="field full">
+                    <label for="allies">Aliados <span class="optional">Opcional</span></label>
+                    <textarea id="allies" name="allies"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="enemies">Inimigos e rivais <span class="optional">Opcional</span></label>
+                    <textarea id="enemies" name="enemies_and_rivals"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="family">Família <span class="optional">Opcional</span></label>
+                    <textarea id="family" name="family"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="friendships">Amizades <span class="optional">Opcional</span></label>
+                    <textarea id="friendships" name="friendships"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="romance">Relacionamentos amorosos <span class="optional">Opcional</span></label>
+                    <textarea id="romance" name="romantic_relationships"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="mentors">Mestres e aprendizes <span class="optional">Opcional</span></label>
+                    <textarea id="mentors" name="mentors_and_apprentices"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="organizations">Organizações e grupos <span class="optional">Opcional</span></label>
+                    <textarea id="organizations" name="organizations"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="animals">Companheiros animais <span class="optional">Opcional</span></label>
+                    <textarea id="animals" name="animal_companions"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="otherRelationships">Outros vínculos <span class="optional">Opcional</span></label>
+                    <textarea id="otherRelationships" name="other_relationships"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMPT VISUAL -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Criador de prompt visual</h2>
+                <p>Responda às perguntas para montar uma descrição visual do personagem que poderá ser usada em uma ferramenta de geração de imagens.</p>
+            </div>
+
+            <div class="fields">
+                <div class="field full">
+                    <label for="visualStyle">Estilo artístico desejado <span class="optional">Opcional</span></label>
+                    <select id="visualStyle">
+                        <option value="">Selecione um estilo</option>
+                        <option>Ilustração clássica de RPG</option>
+                        <option>Fantasia épica</option>
+                        <option>Arte de quadrinhos</option>
+                        <option>Realismo</option>
+                        <option>Realismo sombrio</option>
+                        <option>Anime e mangá</option>
+                        <option>Concept art</option>
+                        <option>Outro estilo</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="visualAppearance">Aparência física e rosto <span class="optional">Opcional</span></label>
+                    <textarea id="visualAppearance" placeholder="Descreva rosto, cabelo, olhos, pele, idade aparente e outros detalhes."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualClothing">Roupas e vestimentas <span class="optional">Opcional</span></label>
+                    <textarea id="visualClothing" placeholder="Descreva roupas, armaduras, tecidos, cores e acessórios."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualPose">Pose e expressão <span class="optional">Opcional</span></label>
+                    <textarea id="visualPose" placeholder="Como está posicionado? Qual expressão transmite?"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualEquipment">Armas e objetos em destaque <span class="optional">Opcional</span></label>
+                    <textarea id="visualEquipment"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualEnvironment">Cenário e ambiente <span class="optional">Opcional</span></label>
+                    <textarea id="visualEnvironment" placeholder="Onde o personagem está? Descreva o ambiente ao redor."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualLighting">Iluminação e atmosfera <span class="optional">Opcional</span></label>
+                    <textarea id="visualLighting" placeholder="Luz natural, sombras dramáticas, névoa, ambiente sombrio etc."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="visualComposition">Enquadramento e composição <span class="optional">Opcional</span></label>
+                    <select id="visualComposition">
+                        <option value="">Selecione o enquadramento</option>
+                        <option>Retrato de rosto</option>
+                        <option>Da cintura para cima</option>
+                        <option>Corpo inteiro</option>
+                        <option>Personagem em ação</option>
+                        <option>Cena cinematográfica</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="visualExtra">Outros detalhes visuais <span class="optional">Opcional</span></label>
+                    <textarea id="visualExtra"></textarea>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="primary" id="generatePrompt">Gerar prompt visual</button>
+            </div>
+
+            <div class="prompt-result" id="promptResult">
+                O prompt visual aparecerá aqui depois que você responder às perguntas.
+            </div>
+
+            <div class="actions">
+                <button type="button" class="secondary" id="copyPrompt">Copiar prompt</button>
+            </div>
+        </section>
+
+        <!-- IMAGEM -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Imagem do personagem</h2>
+                <p>Você pode enviar uma imagem ou informar um endereço de imagem.</p>
+            </div>
+
+            <div class="image-choice">
+                <label><input type="radio" name="imageMode" value="upload" checked> Enviar imagem</label>
+                <label><input type="radio" name="imageMode" value="url"> Informar endereço</label>
+            </div>
+
+            <div class="field" id="uploadArea">
+                <label for="imageFile">Escolher imagem <span class="optional">Opcional</span></label>
+                <input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif">
+                <div class="hint">Formatos aceitos: JPG, PNG, WEBP e GIF. Limite previsto: 5 MB.</div>
+            </div>
+
+            <div class="field" id="urlArea" hidden>
+                <label for="imageUrl">Endereço da imagem</label>
+                <input type="url" id="imageUrl" placeholder="https://...">
+            </div>
+
+            <img id="imagePreview" class="image-preview" alt="Prévia da imagem do personagem">
+        </section>
+
+        <div class="actions">
+            <button type="reset" class="secondary">Limpar formulário</button>
+            <button type="submit" class="primary">Cadastrar personagem</button>
+        </div>
+
+        <div class="form-footer">
+            O envio ao banco de dados será habilitado na próxima etapa.
+        </div>
+
+    </form>
+</main>
+
+<script>
+// Seleção de imagem: upload ou endereço
+const imageModes = document.querySelectorAll('input[name="imageMode"]');
+const uploadArea = document.getElementById('uploadArea');
+const urlArea = document.getElementById('urlArea');
+const imageFile = document.getElementById('imageFile');
+const imageUrl = document.getElementById('imageUrl');
+const imagePreview = document.getElementById('imagePreview');
+
+imageModes.forEach(mode => {
+    mode.addEventListener('change', () => {
+        const isUpload = mode.value === 'upload' && mode.checked;
+        uploadArea.hidden = !isUpload;
+        urlArea.hidden = isUpload;
+        imagePreview.style.display = 'none';
+        imagePreview.removeAttribute('src');
+    });
+});
+
+imageFile.addEventListener('change', () => {
+    const file = imageFile.files[0];
+
+    if (!file) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('A imagem deve ter no máximo 5 MB.');
+        imageFile.value = '';
+        return;
+    }
+
+    imagePreview.src = URL.createObjectURL(file);
+    imagePreview.style.display = 'block';
+});
+
+imageUrl.addEventListener('input', () => {
+    if (!imageUrl.value) {
+        imagePreview.style.display = 'none';
+        return;
+    }
+
+    imagePreview.src = imageUrl.value;
+    imagePreview.style.display = 'block';
+});
+
+imagePreview.addEventListener('error', () => {
+    imagePreview.style.display = 'none';
+});
+
+// Gerador de prompt visual
+document.getElementById('generatePrompt').addEventListener('click', () => {
+    const fields = [
+        ['Estilo artístico', 'visualStyle'],
+        ['Aparência física', 'visualAppearance'],
+        ['Roupas e vestimentas', 'visualClothing'],
+        ['Pose e expressão', 'visualPose'],
+        ['Armas e objetos', 'visualEquipment'],
+        ['Cenário', 'visualEnvironment'],
+        ['Iluminação e atmosfera', 'visualLighting'],
+        ['Enquadramento', 'visualComposition'],
+        ['Detalhes adicionais', 'visualExtra']
+    ];
+
+    const name = document.getElementById('name').value.trim();
+    const parts = [];
+
+    if (name) parts.push('Personagem: ' + name + '.');
+
+    fields.forEach(([label, id]) => {
+        const value = document.getElementById(id).value.trim();
+
+        if (value) {
+            parts.push(label + ': ' + value + '.');
+        }
+    });
+
+    const result = parts.length
+        ? parts.join('\n\n')
+        : 'Preencha pelo menos uma pergunta para gerar o prompt.';
+
+    document.getElementById('promptResult').textContent = result;
+});
+
+// Copiar prompt
+document.getElementById('copyPrompt').addEventListener('click', async () => {
+    const text = document.getElementById('promptResult').textContent;
+
+    if (!text || text.startsWith('O prompt visual')) {
+        alert('Gere o prompt antes de copiar.');
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(text);
+        alert('Prompt copiado!');
+    } catch {
+        alert('Não foi possível copiar automaticamente. Selecione e copie o texto manualmente.');
+    }
+});
+
+// Formulário ainda sem conexão com o banco
+document.getElementById('characterForm').addEventListener('submit', event => {
+    event.preventDefault();
+
+    const themes = [...document.querySelectorAll('#themes input:checked')];
+
+    if (themes.length === 0) {
+        alert('Selecione pelo menos um tema ou estilo de RPG.');
+        document.getElementById('themes').scrollIntoView({ behavior: 'smooth' });
+        return;
+    }
+
+    alert('A interface está funcionando! O envio ao Supabase será conectado na próxima etapa.');
+});
+
+// Limpeza da prévia ao limpar formulário
+document.getElementById('characterForm').addEventListener('reset', () => {
+    setTimeout(() => {
+        imagePreview.style.display = 'none';
+        imagePreview.removeAttribute('src');
+        uploadArea.hidden = false;
+        urlArea.hidden = true;
+        document.getElementById('promptResult').textContent =
+            'O prompt visual aparecerá aqui depois que você responder às perguntas.';
+    }, 0);
+});
+</script>
+
+</body>
+</html>
